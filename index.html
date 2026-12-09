@@ -1,0 +1,1101 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MERO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap">
+<style>
+/* Look: sistema de diseño MERO (tema claro, fondo crema). Letras cuadradas, esquinas rectas, color plano por letra: M naranja, E petróleo/cian, R mostaza/amarillo, O violeta. Los neones (cian y amarillo) van solo como relleno con tinta oscura encima, nunca como color de texto. */
+:root{
+  --m-naranja:#ec4f00; --e-petroleo:#0d546d; --r-mostaza:#cd9400; --o-violeta:#7b05d3;
+  --neon-cian:#19d3f2; --neon-amarillo:#ffd23f; --neon-rosa:#ff3d9a; --set-noche:#0a1030;
+  --bg:#f6f1e7; --surface:#ffffff; --surface-2:#ece6da; --ink:#1b1d22; --muted:#5c616b; --line:#ddd5c6;
+  --accent:var(--m-naranja);
+  --font-display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --font-sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r0:0; --rsm:4px; --rmd:12px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px var(--font-sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(56px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+
+/* Cabecera */
+header{display:flex;flex-direction:column;gap:12px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{display:grid;grid-template-columns:1fr 1fr;width:56px;height:56px;background:#fff;border-radius:var(--rmd);padding:6px;gap:2px;flex:none;text-decoration:none}
+.logo span{font:400 20px/1 var(--font-display);display:flex;align-items:center;justify-content:center;color:#fff}
+.logo .m{color:var(--m-naranja)}.logo .e{color:var(--e-petroleo)}.logo .r{color:var(--r-mostaza)}.logo .o{color:var(--o-violeta)}
+.brand-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.eyebrow{font:600 12px/16px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--e-petroleo)}
+h1{font:400 clamp(34px,8vw,48px)/1 var(--font-display);margin:0;letter-spacing:0}
+.lede{margin:0;color:var(--muted);max-width:62ch;font-size:15px;line-height:22px}
+.totals{font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:repeat(4,48px);gap:0;height:6px}
+.bar i{display:block}
+.bar .b1{background:var(--m-naranja)}.bar .b2{background:var(--neon-cian)}.bar .b3{background:var(--neon-amarillo)}.bar .b4{background:var(--o-violeta)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Botones: esquinas rectas; primario amarillo con tinta oscura (el blanco sobre naranja/mostaza no alcanza en chico) */
+.btn{font:600 14px/20px var(--font-sans);padding:8px 14px;border-radius:var(--r0);border:1px solid var(--neon-amarillo);background:var(--neon-amarillo);color:#121418;cursor:pointer;text-decoration:none;display:inline-block;letter-spacing:.02em}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.6;cursor:default}
+
+/* Pestañas */
+.toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:18px}
+.tab{font:400 17px/1 var(--font-display);color:var(--muted);text-decoration:none;padding:6px 0 10px;border-bottom:4px solid transparent;margin-bottom:-1px}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab .n{font:600 12px/1 var(--font-sans);margin-left:6px;font-variant-numeric:tabular-nums;vertical-align:2px}
+.switch{font:500 13px/18px var(--font-sans);display:inline-flex;align-items:center;gap:8px;padding:6px 12px;margin-bottom:8px;border-radius:var(--r0);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.switch .knob{width:26px;height:14px;background:var(--surface-2);border:1px solid var(--line);position:relative}
+.switch .knob::after{content:"";position:absolute;top:1px;left:1px;width:10px;height:10px;background:var(--muted);transition:left .15s}
+.switch[aria-pressed="true"] .knob{border-color:var(--neon-cian)}
+.switch[aria-pressed="true"] .knob::after{left:13px;background:var(--neon-cian)}
+
+.status{color:var(--muted);margin:0}
+#view{display:flex;flex-direction:column;gap:30px}
+
+/* Biblia: estante por testamento */
+.testament{display:flex;flex-direction:column;gap:16px}
+.testament>h2{font:400 22px/26px var(--font-display);margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-left:12px;border-left:6px solid var(--o-violeta)}
+.testament.nt>h2{border-left-color:var(--neon-cian)}
+.testament>h2 small{font:600 12px/16px var(--font-sans);letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
+.group{display:flex;flex-direction:column;gap:8px}
+.group h3{font:600 12px/16px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.tile{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:var(--r0);min-height:62px;text-decoration:none;position:relative;min-width:0;color:var(--ink)}
+.tile .ab{font:400 12px/16px var(--font-display);letter-spacing:.04em}
+.tile .nm{font-size:13px;line-height:17px;overflow-wrap:anywhere}
+.tile.on{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--m-naranja)}
+.tile.on .ab{color:var(--e-petroleo)}
+.tile.on:hover{border-color:var(--neon-amarillo);border-left-color:var(--m-naranja)}
+.tile.off{border:1px dashed var(--line);color:var(--muted)}
+.tile.off:hover{border-color:var(--muted)}
+.tile .ct{position:absolute;top:8px;right:8px;font:600 11px/16px var(--font-sans);background:var(--neon-amarillo);color:#121418;padding:0 6px;font-variant-numeric:tabular-nums}
+
+/* Detalle */
+.back{font-size:14px;color:var(--muted);text-decoration:none;align-self:flex-start}
+.back:hover{color:var(--ink)}
+.detail{display:flex;flex-direction:column;gap:14px}
+.dhead{display:flex;flex-direction:column;gap:6px}
+.dhead .row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sig{font:400 12px/18px var(--font-display);letter-spacing:.06em;color:#121418;background:var(--neon-amarillo);padding:1px 8px}
+.dhead h2{font:400 26px/30px var(--font-display);margin:0;text-wrap:balance}
+.dhead p{margin:0;color:var(--muted);font-size:14px;line-height:20px}
+.dhead select{align-self:flex-start;font:500 13px/18px var(--font-sans);padding:4px 10px;border-radius:var(--r0);border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.empty{margin:0;padding:18px;border:1px dashed var(--line);color:var(--muted)}
+
+.cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r0);padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:start}
+.card .main{min-width:0;display:flex;flex-direction:column;gap:4px}
+.card a.title,.card span.title{font:400 16px/22px var(--font-display);color:var(--ink);text-decoration:none;text-wrap:balance}
+.card a.title:hover,.card a.title:focus-visible{text-decoration:underline;text-decoration-color:var(--m-naranja);text-decoration-thickness:3px;text-underline-offset:4px}
+.card .meta{font:600 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+.card .q{font-style:italic;font-size:15px;line-height:21px;margin:0;color:var(--e-petroleo)}
+.card .q.missing{font-style:normal;font-size:12.5px;line-height:18px;color:#8a6400}
+.card .note{font-size:14px;line-height:20px;color:var(--muted);margin:0;max-width:62ch}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+.acts .btn{font-size:13px;line-height:18px;padding:6px 12px}
+.tag{font:600 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;background:var(--surface-2);color:var(--muted);padding:1px 6px;align-self:flex-start}
+.tag.ext{background:var(--e-petroleo);color:#ececec}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag.lvl{background:var(--neon-amarillo);color:#121418}
+.aviso a{color:var(--e-petroleo);font-weight:600}
+.ctrl{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.ctrl select{font:500 13px/18px var(--font-sans);padding:4px 8px;border-radius:var(--r0);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;max-width:100%}
+.ctrl select.vis{border-color:transparent}
+/* Visibilidad: un color plano por estado */
+[data-v="Pública"]{background:var(--neon-cian);color:#121418}
+[data-v="Solo miembros"]{background:var(--o-violeta);color:#ffffff}
+[data-v="A confirmar"]{background:var(--neon-amarillo);color:#121418}
+[data-v="Interna"]{background:var(--surface-2);color:var(--muted)}
+.ctrl select:disabled{opacity:.6;cursor:default}
+.ctrl .ro{font:500 13px/18px var(--font-sans);padding:3px 10px}
+@media (max-width:600px){.card{grid-template-columns:1fr}.ctrl{flex-direction:row;flex-wrap:wrap;align-items:center}}
+
+/* Miniaturas de video y tapas */
+.thumb{display:block;position:relative;aspect-ratio:16/9;background:#121418;overflow:hidden;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb::after{content:"▶";position:absolute;right:8px;bottom:8px;background:var(--neon-amarillo);color:#121418;font:600 12px/1 var(--font-sans);padding:6px 8px}
+.mini{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:4px 12px 4px 4px;text-decoration:none;color:var(--ink);font:600 13px/18px var(--font-sans);background:var(--surface)}
+.mini img{height:54px;width:auto;display:block}
+.mini:hover{border-color:var(--ink)}
+.acts{align-items:center}
+
+/* Notas y arranque */
+.notes{display:flex;flex-direction:column;gap:8px}
+.notes textarea,.starter textarea{font:400 16px/23px var(--font-sans);width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--rsm);background:var(--surface);color:var(--ink);resize:vertical;min-height:72px}
+.notes textarea.compose{min-height:96px;max-height:50vh;resize:none;overflow-y:auto}
+.compose-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.starter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.starter textarea{flex-basis:100%}
+.hint{font-size:13px;line-height:18px;color:var(--muted)}
+.nota{background:var(--surface);border:1px solid var(--line);border-radius:var(--r0);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.nota p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.nota .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.nota .row .meta,.nota .meta{font:600 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:auto}
+.nota select{font:500 13px/18px var(--font-sans);padding:4px 8px;border-radius:var(--r0);border:1px solid transparent;cursor:pointer}
+.nota .del{font:400 13px/18px var(--font-sans);color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;padding:2px 4px}
+
+/* Formularios desplegables */
+.refform{background:var(--surface);border:1px solid var(--line);border-radius:var(--r0);padding:12px 14px}
+.refform summary{cursor:pointer;font:400 14px/20px var(--font-display)}
+.refbox{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.refbox input,.refbox textarea,.refbox select{font:400 16px/22px var(--font-sans);width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:var(--rsm);background:var(--bg);color:var(--ink)}
+.refbox textarea{resize:vertical}
+.refbox select{width:auto;align-self:flex-start}
+.refbox .hint{margin:0}
+.refbox label.chk{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.refbox label.chk input{width:auto}
+.aviso{margin:0;padding:8px 12px;background:var(--surface-2);border-left:4px solid var(--neon-amarillo);color:var(--ink);font-size:13.5px;line-height:19px}
+
+/* Temario */
+.temas{display:flex;flex-direction:column;gap:8px}
+.tema{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 16px;border-radius:var(--r0);background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--o-violeta);text-decoration:none;color:var(--ink)}
+.tema:hover{border-color:var(--neon-amarillo);border-left-color:var(--o-violeta)}
+.tema .tn{font:400 17px/22px var(--font-display)}
+.tema .td{grid-column:1;font-size:13.5px;line-height:19px;color:var(--muted)}
+.tema .tc{grid-row:1/span 2;grid-column:2;font:600 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-variant-numeric:tabular-nums}
+.pill{font:600 11px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;padding:1px 8px}
+.pill.pend{background:var(--neon-amarillo);color:#121418}
+.subhead{font:600 12px/16px var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+
+/* Portada MERO */
+.tabs{flex-wrap:wrap;column-gap:16px}
+.inicio{display:flex;flex-direction:column;gap:18px}
+.hero{display:flex;flex-direction:column;gap:8px;padding:22px 20px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--m-naranja)}
+.hero h2{font:400 clamp(24px,5.5vw,34px)/1.1 var(--font-display);margin:0;text-wrap:balance}
+.hero p{margin:0;font-size:16px;line-height:23px;max-width:56ch}
+.pts,.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.pt{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--neon-cian);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.pt.c1{border-top-color:var(--m-naranja)}.pt.c3{border-top-color:var(--neon-amarillo)}
+.pt h3{font:400 16px/20px var(--font-display);margin:0}
+.pt p{margin:0;color:var(--muted);font-size:14px;line-height:20px}
+.sec{display:flex;flex-direction:column;gap:6px;padding:18px 16px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--o-violeta);color:var(--ink);text-decoration:none;min-height:130px}
+.sec.s2{border-left-color:var(--neon-cian)}.sec.s3{border-left-color:var(--neon-amarillo)}
+.sec:hover{background:#faf6ee}
+.sec .st{font:400 22px/26px var(--font-display)}
+.sec .sd{font-size:14px;line-height:20px;color:var(--muted)}
+.sec .go{margin-top:auto;font:600 12px/16px var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--e-petroleo)}
+.origen{margin:0;font-size:13px;line-height:18px;color:var(--muted)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hero.big{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:24px 20px}
+@media (max-width:600px){.hero.big{grid-template-columns:1fr}}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;width:150px;height:150px;gap:4px}
+a.mosaic,.hero h2 a,a.eyebrow{text-decoration:none;color:inherit}
+a.eyebrow{color:var(--e-petroleo)}
+.hero h2 a:hover{text-decoration:underline;text-decoration-color:var(--m-naranja);text-decoration-thickness:3px;text-underline-offset:5px}
+.mosaic span{display:flex;align-items:center;justify-content:center;font:400 58px/1 var(--font-display);color:#fff}
+.mosaic .m{background:var(--m-naranja)}.mosaic .e{background:var(--e-petroleo)}.mosaic .r{background:var(--r-mostaza)}.mosaic .o{background:var(--o-violeta)}
+.htxt{display:flex;flex-direction:column;gap:8px}
+.strip{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 15px/20px var(--font-display);padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--m-naranja)}
+.chip.c2{border-left-color:var(--neon-cian)}.chip.c3{border-left-color:var(--neon-amarillo)}
+.sec{padding:0 0 16px;gap:8px;min-height:0}
+.sec .st,.sec .sd{padding:0 16px}
+.sec .img{height:160px;display:flex;align-items:center;justify-content:center;background:var(--o-violeta) center/cover no-repeat}
+.sec.s2 .img{background-color:var(--e-petroleo)}.sec.s3 .img{background-color:var(--r-mostaza)}
+.sec .glyph{font:400 68px/1 var(--font-display);color:#fff}
+.sec .img.has-photo .glyph{display:none}
+.cierre{padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--neon-amarillo);display:flex;flex-direction:column;gap:6px}
+.cierre h3{font:400 20px/25px var(--font-display);margin:0;text-wrap:balance}
+.cierre p{margin:0;color:var(--muted);font-size:14.5px;line-height:21px;max-width:60ch}
+
+/* Lector */
+.libro{background:var(--surface);border:1px solid var(--line);padding:22px 20px;font-size:17px;line-height:28px;overflow-wrap:anywhere}
+.libro h1{font:400 clamp(26px,6.5vw,36px)/1.12 var(--font-display);margin:0 0 10px;text-wrap:balance}
+.libro h2{font:400 21px/26px var(--font-display);margin:34px 0 10px;padding-left:10px;border-left:6px solid var(--m-naranja);text-wrap:balance}
+.libro h3{font:400 17px/23px var(--font-display);margin:26px 0 8px}
+.libro p{margin:0 0 14px;max-width:66ch}
+.libro ul,.libro ol{margin:0 0 14px;padding-left:22px;max-width:66ch}
+.libro a{color:var(--e-petroleo);font-weight:600}
+.libro blockquote{margin:0 0 14px;padding:4px 14px;border-left:4px solid var(--neon-amarillo);color:var(--muted)}
+.libro table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14.5px;line-height:21px;margin:0 0 14px;max-width:100%}
+.libro th,.libro td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;min-width:140px}
+.libro th{background:var(--surface-2);font-weight:600}
+.libro img{height:auto}
+
+.buscar{font:400 16px/22px var(--font-sans);width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r0);background:var(--surface);color:var(--ink)}
+.modo{max-width:900px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));opacity:.75}
+:focus-visible{outline:2px solid var(--e-petroleo);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+footer{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:18px;color:var(--muted)}
+footer p{margin:0;max-width:66ch}
+footer .lema{font:400 13px/18px var(--font-display);color:var(--ink);letter-spacing:.02em}
+
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);background:#1b1d22;color:#f6f1e7;font:500 14px/20px var(--font-sans);padding:8px 14px;border-radius:var(--rsm);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){.toast,.switch .knob::after{transition:none}}
+.qplay{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--m-naranja);padding:14px;display:flex;flex-direction:column;gap:10px}
+.qplay video{display:block;width:100%;max-height:72vh;aspect-ratio:16/9;background:#000}
+.qplay .qnow{font:400 18px/24px var(--font-display);margin:0}
+.qplay ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.qplay ol button{width:100%;text-align:left;font:500 15px/20px var(--font-sans);padding:10px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.qplay ol button[aria-current="true"]{border-color:var(--m-naranja);border-left:6px solid var(--m-naranja);font-weight:600}
+/* Web: lo que todavia no esta conectado se ve, pero apagado */
+.apagado{opacity:.45;filter:grayscale(1);cursor:default;pointer-events:none}
+</style>
+</head><body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <a class="logo" href="#inicio" aria-label="MERO, inicio"><span class="m">M</span><span class="e">E</span><span class="r">R</span><span class="o">O</span></a>
+      <div class="brand-text">
+        <span class="eyebrow">Acá el que se enoja pierde</span>
+        <h1>MERO</h1>
+      </div>
+    </div>
+    <div class="bar" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+    <p class="lede" id="lede">Biblia, Iglesia y Juegos: todo lo que fuimos armando, en un solo lugar.</p>
+    <span class="totals" id="totals"></span>
+    <div class="links" id="tools">
+      <a class="btn" href="https://heartofworship.com/study" target="_blank" rel="noopener">Ver Biblia</a>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <nav class="tabs" aria-label="Secciones">
+      <a class="tab" id="tab-inicio" href="#inicio">Inicio</a>
+      <a class="tab" id="tab-biblia" href="#biblia">Biblia<span class="n" id="n-biblia"></span></a>
+      <a class="tab" id="tab-temario" href="#iglesia">Iglesia<span class="n" id="n-temario"></span></a>
+      <a class="tab" id="tab-juegos" href="#juegos">Juegos</a>
+    </nav>
+    
+  </div>
+
+  <p class="status" id="status">Cargando las fichas…</p>
+  <main id="view"></main>
+
+  <footer id="pie">
+    <p class="lema">Acá el que se enoja pierde.</p>
+    <p><strong>Fuera del índice:</strong> todo lo de 20/20, el material clínico, los manuales de Escuela de Vida, los planos de los templos y el ministerio de proyección.</p>
+    <p>Estado y visibilidad se cambian acá mismo. Para sumar una pieza o un tema, pedíselo a Claude en el chat.</p>
+  </footer>
+</div>
+<div class="modo"><button class="switch" id="pub" type="button" aria-pressed="false"><span class="knob" aria-hidden="true"></span>Modo edición</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CANON=[
+  {t:"Antiguo Testamento",cls:"at",grupos:[
+    {n:"Pentateuco",l:[["gn","Gn","Génesis"],["ex","Ex","Éxodo"],["lv","Lv","Levítico"],["nm","Nm","Números"],["dt","Dt","Deuteronomio"]]},
+    {n:"Libros históricos",l:[["jos","Jos","Josué"],["jue","Jue","Jueces"],["rt","Rt","Rut"],["1s","1 S","1 Samuel"],["2s","2 S","2 Samuel"],["1r","1 R","1 Reyes"],["2r","2 R","2 Reyes"],["1cr","1 Cr","1 Crónicas"],["2cr","2 Cr","2 Crónicas"],["esd","Esd","Esdras"],["ne","Ne","Nehemías"],["est","Est","Ester"]]},
+    {n:"Poéticos y sapienciales",l:[["jb","Jb","Job"],["sal","Sal","Salmos"],["pr","Pr","Proverbios"],["ec","Ec","Eclesiastés"],["ct","Ct","Cantar de los Cantares"]]},
+    {n:"Profetas mayores",l:[["is","Is","Isaías"],["jr","Jr","Jeremías"],["lm","Lm","Lamentaciones"],["ez","Ez","Ezequiel"],["dn","Dn","Daniel"]]},
+    {n:"Profetas menores",l:[["os","Os","Oseas"],["jl","Jl","Joel"],["am","Am","Amós"],["abd","Abd","Abdías"],["jon","Jon","Jonás"],["mi","Mi","Miqueas"],["na","Na","Nahúm"],["ha","Ha","Habacuc"],["sof","Sof","Sofonías"],["ag","Ag","Hageo"],["za","Za","Zacarías"],["ml","Ml","Malaquías"]]}
+  ]},
+  {t:"Nuevo Testamento",cls:"nt",grupos:[
+    {n:"Evangelios",l:[["mt","Mt","Mateo"],["mc","Mc","Marcos"],["lc","Lc","Lucas"],["jn","Jn","Juan"]]},
+    {n:"Hechos",l:[["hch","Hch","Hechos"]]},
+    {n:"Cartas de Pablo",l:[["ro","Ro","Romanos"],["1co","1 Co","1 Corintios"],["2co","2 Co","2 Corintios"],["ga","Gá","Gálatas"],["ef","Ef","Efesios"],["flp","Flp","Filipenses"],["col","Col","Colosenses"],["1ts","1 Ts","1 Tesalonicenses"],["2ts","2 Ts","2 Tesalonicenses"],["1ti","1 Ti","1 Timoteo"],["2ti","2 Ti","2 Timoteo"],["tit","Tit","Tito"],["flm","Flm","Filemón"]]},
+    {n:"Cartas generales",l:[["heb","Heb","Hebreos"],["stg","Stg","Santiago"],["1p","1 P","1 Pedro"],["2p","2 P","2 Pedro"],["1jn","1 Jn","1 Juan"],["2jn","2 Jn","2 Juan"],["3jn","3 Jn","3 Juan"],["jud","Jud","Judas"]]},
+    {n:"Profecía",l:[["ap","Ap","Apocalipsis"]]}
+  ]}
+];
+const LIBRO={};
+for(const T of CANON)for(const g of T.grupos)for(const [id,ab,nm] of g.l)LIBRO[id]={id,ab,nm,grupo:g.n,test:T.t};
+const TIPOS=["Volumen de la serie","Adaptación narrativa","Guía de estudio","Guion de video","Texto breve","Portada","Protocolo del grupo","Referencia externa","Taller"];
+const ESTADOS=["En curso","Borrador","En revisión","Listo"];
+const VIS=["Pública","Solo miembros","A confirmar","Interna"];
+const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+
+/* Copia pública (edición 2026-11-21): lo que ve quien entra sin cuenta, porque la base de datos solo abre con sesión. Se renueva a pedido. */
+const A="https://claude.ai/artifact/";
+const P=(id,o)=>Object.assign({id,visibilidad:"Pública",vigente:true,libros:[],temas:[]},o);
+const PABLO=["hch","ro","1co","2co","ga","ef","flp","col","1ts","2ts","1ti","2ti","tit","flm","heb"];
+const SNAP={piezas:[
+P("adoracion-lectura",{tipo:"Texto breve",titulo:"Reflexiones sobre un manual de adoración",intro:"Nuestra lectura crítica de \"Lo que todo adorador debe saber\", el libro que compiló Matt Redman, líder de alabanza y compositor inglés, con textos breves de varios líderes de música cristiana sobre qué es adorar.",temas:["adoracion"],url:A+"MYFnxsKXWiPaRZkuFsWBhe",video:A+"S2z5YEC5gWSdmReK2G65wA",videoDur:"15 min",actualizado:"2026-11-17"}),
+P("apocalipsis-guia",{tipo:"Guía de estudio",titulo:"Apocalipsis: guía de lectura",biblia:true,nivel:2,libros:["ap"],url:A+"XnWyaNE8M4pkfxNTddspbi",actualizado:"2026-10-19"}),
+P("apocalipsis-incienso",{tipo:"Adaptación narrativa",titulo:"Un poquito de incienso — Apocalipsis desde Éfeso, año 95",nivel:1,sigue:"apocalipsis-guia",libros:["ap"],url:A+"G7oPoNYXYq1Se9fXe5wfSW",video:A+"V7VLLf6hZyfm7xkFXfDDoD",videoDur:"1:52",actualizado:"2026-11-07"}),
+P("apocalipsis-volumen-v2",{tipo:"Volumen de la serie",titulo:"El libro que Juan escribió para siete iglesias y hoy usan para anunciar el fin del mundo",libros:["ap"],url:A+"1mjv5BMcpyaUY7ERD3JNpU",actualizado:"2026-11-07"}),
+P("cantar-puerta",{tipo:"Texto breve",titulo:"Un poema de amor en la Biblia",nivel:1,sigue:"cantar-cancion",libros:["ct"],url:A+"2Dyhzkgy7dpQtwJ9GMb8ER",actualizado:"2026-11-14"}),
+P("cantar-cancion",{tipo:"Libro",titulo:"La canción que no nombra a Dios",nivel:1.5,sigue:"cantar-volumen",leer:"Leer el libro",libros:["ct"],url:A+"23iSJSdz8k16tttDmkLU8A",actualizado:"2026-11-17"}),
+P("cantar-volumen",{tipo:"Volumen de la serie",titulo:"Un poema de amor que casi queda fuera de la Biblia y terminó siendo el más santo",biblia:true,nivel:2,libros:["ct"],url:A+"WQG96DWZVRUD3DNgyU3t18",actualizado:"2026-11-12"}),
+P("ecu-afa",{tipo:"Texto breve",titulo:"El ecumenismo como la AFA: la fe como fútbol",mini:"img/v-ecu-afa.jpg",tapa:"img/t-ecu-afa.jpg",temas:["ecumenismo"],url:A+"DdSugxGPvk1JyEMX73RnQk",video:A+"EvzxVDZVPwUJ5S7pNQbMJC",videoDur:"2:33",actualizado:"2026-11-18"}),
+P("ecu-hermanos-libro",{tipo:"Texto breve",titulo:"Hermanos separados",temas:["ecumenismo"],url:A+"QU87LBKyXzLRKWWwMQnFwk",actualizado:"2026-11-03"}),
+P("ester-guia",{tipo:"Guía de estudio",titulo:"Ester — Guía de estudio histórico-crítica",biblia:true,nivel:2,libros:["est"],url:A+"TFvkkQD2ruv4gMkVhDQJbN",actualizado:"2026-09-28"}),
+P("ester-volumen",{tipo:"Volumen de la serie",titulo:"Un libro de la Biblia donde Dios no aparece y el origen del carnaval judío",nivel:1.5,sigue:"ester-guia",libros:["est"],url:A+"Kavr9RSFxsCLBv5wePZkiJ",actualizado:"2026-10-01"}),
+P("eucaristia-mesa-mas-larga",{local:"mesa-mas-larga",tipo:"Libro",titulo:"La mesa más larga del mundo",libros:["lc","1co","mt","jn","mc","ex","dt"],temas:["eucaristia"],url:A+"PjugzRtqVcxiHCQ3Xehigj",video:A+"JiSAVcducSyyCf8uCtVTS6",videoDur:"19 min",actualizado:"2026-11-16"}),
+P("galatas-lectura",{local:"galatas",tipo:"Texto breve",titulo:"Gálatas: la carta más enojada de Pablo",mini:"img/v-galatas-lectura.jpg",nivel:1,sigue:"pablo-guia",leer:"Leer la lectura",libros:["ga"],url:A+"Y37KhsVf78gspWmXa2m6z7",video:A+"5AmxjNP3fw5gptrDYoGHdi",videoDur:"8 min · y por partes",actualizado:"2026-11-24"}),
+P("romanos-lectura",{local:"romanos",tipo:"Texto breve",titulo:"Romanos: la carta a una iglesia partida en dos",mini:"img/v-romanos-lectura.jpg",nivel:1,sigue:"pablo-guia",leer:"Leer la lectura",libros:["ro"],url:A+"Afcx1JBjVFdmeaCGph1cn8",video:A+"QC3cPCrZyjHUCnm1unFe7y",videoDur:"3 min · y por partes",actualizado:"2026-11-24"}), P("halloween-guia",{tipo:"Guía de estudio",titulo:"Halloween y los evangélicos — Guía de estudio",biblia:true,nivel:2,temas:["halloween"],url:A+"8Y3oMUo7g2iSdGPbtzixC9",actualizado:"2026-11-12"}),
+P("halloween-sospechosos",{tipo:"Libro",titulo:"Los sospechosos de siempre",nivel:1,sigue:"halloween-guia",temas:["halloween"],url:A+"2S4y98Wfrk2BdVf9x9JJXJ",video:A+"AhvuAsjsxNBhGxWhoHm81u",videoDur:"2:05",actualizado:"2026-11-12"}),
+P("hechos-lectura",{local:"hechos",tipo:"Texto breve",titulo:"Hechos: la serie a la que le falta el último capítulo",mini:"img/v-hechos-lectura.jpg",nivel:1,sigue:"pablo-guia",leer:"Leer la lectura",libros:["hch"],url:A+"Qh3y2xyDp8D8LTUCvwGuK7",video:A+"Mq3mRz82sdYRRiPWwAhML6",videoDur:"7 min · y por partes",actualizado:"2026-11-24"}),
+P("salmos-proverbios-quejarte",{local:"salmos-proverbios",tipo:"Libro",titulo:"La Biblia te deja quejarte",mini:"img/v-salmos-proverbios.jpg",biblia:true,nivel:2,leer:"Leer el libro",libros:["sal","pr"],url:A+"13byS1kHhjZ5DmjsTJPPuM",video:A+"M6n8VpHao15LtMut5hGpYY",videoDur:"14 min · y por partes",actualizado:"2026-11-25"}),
+P("eclesiastes-vapor",{tipo:"Libro",titulo:"El vapor del mate",mini:"img/v-eclesiastes-vapor.jpg",biblia:true,nivel:2,leer:"Leer el libro",libros:["ec"],url:A+"5z2rhJ5vq8WmB342yfYMNC",video:A+"39STrTdtWYTekZmnpciKts",videoDur:"12 min · y por partes",actualizado:"2026-11-26"}),
+P("santiago-lectura",{local:"santiago",tipo:"Texto breve",titulo:"Santiago: la carta que casi dejan afuera de la Biblia",mini:"img/v-santiago-lectura.jpg",nivel:1,leer:"Leer la lectura",libros:["stg"],url:A+"Ridzv1AmbwaFv9Kjd8rigS",video:A+"MjeEB4S6voYXwSgJ4pGpXv",videoDur:"6 min · y por partes",actualizado:"2026-11-25"}),
+P("pedro-lectura",{local:"pedro",tipo:"Texto breve",titulo:"Las cartas de Pedro: te escribe el que una vez no aguantó",mini:"img/v-pedro-lectura.jpg",nivel:1,leer:"Leer la lectura",libros:["1p","2p"],url:A+"9qwuUyvBeUVAa2MsbaWTmW",video:A+"XcEbiruq2Rj2HPsDU1Q9D4",videoDur:"5 min · y por partes",actualizado:"2026-11-26"}),
+P("pedro-sirena",{tipo:"Guion de video",titulo:"Pedro: las cartas del hombre que escuchó cantar al gallo",mini:"img/v-pedro-sirena.jpg",libros:["1p","2p"],video:A+"P7uqpDbeDAeseYjiufJTi2",videoDur:"7 min · y por partes",actualizado:"2026-11-26"}),
+P("juan-lectura",{local:"juan",tipo:"Texto breve",titulo:"Las cartas de Juan: yo estuve ahí",mini:"img/v-juan-lectura.jpg",nivel:1,leer:"Leer la lectura",libros:["1jn","2jn","3jn"],url:A+"VBD7QzRNTA5C4Ewc7HcWcW",video:A+"X8xvs7iDKQUxx4m3j5AdAZ",videoDur:"5 min · y por partes",actualizado:"2026-11-27"}),
+P("juan3-video",{tipo:"Guion de video",titulo:"3 Juan: gracias por abrir la puerta",mini:"img/v-juan3.jpg",libros:["3jn"],video:A+"MDk7q1CBX42Ebp15ba6BzV",videoDur:"7 min · y por partes",actualizado:"2026-11-27"}),
+P("juan2-video",{tipo:"Guion de video",titulo:"2 Juan: ojo a quién le abrís",mini:"img/v-juan2.jpg",libros:["2jn"],video:A+"DfwT6GaPPrGzmnhvHkesTt",videoDur:"6 min · y por partes",actualizado:"2026-11-27"}),
+P("judas-lectura",{tipo:"Texto breve",titulo:"La carta de Judas: iba a escribir de otra cosa",mini:"img/v-judas-lectura.jpg",nivel:1,leer:"Leer la lectura",libros:["jud"],url:A+"MYnt3YbZZN6NYDG6e3EVgU",video:A+"3My7aRydPc5ofYwBBqje26",videoDur:"4 min · y por partes",actualizado:"2026-11-26"}),
+P("corintios1-lectura",{tipo:"Texto breve",titulo:"1 Corintios: lo que se lee en los casamientos era un reto",mini:"img/v-1co-lectura.jpg",nivel:1,sigue:"pablo-guia",leer:"Leer la lectura",libros:["1co"],url:A+"QyZg3S1cvpeKML4J9eGJQ5",video:A+"FCC1ykG3fCYcKLxvN4Zcnp",videoDur:"7 min · y por partes",actualizado:"2026-11-26"}),
+P("filipenses-lectura",{local:"filipenses",tipo:"Texto breve",titulo:"Filipenses: la carta más alegre la escribió un preso",mini:"img/v-filipenses-lectura.jpg",nivel:1,sigue:"pablo-guia",leer:"Leer la lectura",libros:["flp"],url:A+"KhKMpLabhWtDJ4LZfXmtZz",video:A+"PVa6ixCXqx1pAduc2xF8J2",videoDur:"5 min · y por partes",actualizado:"2026-11-26"}),
+P("traducciones-reina",{tipo:"Guion de video",titulo:"¿Cuál es la mejor Biblia?",mini:"img/v-traducciones-reina.jpg",temas:["traducciones"],video:A+"GannyNyR9g8wWRvvcWGqkY",videoDur:"2:19 · y por partes",actualizado:"2026-11-26"}),
+P("discusiones-cena",{local:"discusiones",tipo:"Texto breve",titulo:"La cena era gratis",mini:"img/v-discusiones-cena.jpg",leer:"Leer la lectura",temas:["discusiones"],url:A+"4rZNgi393sTs6fx79VKL6n#leer-discusiones",video:A+"TPrSLteM24PVAMdy61gLmu",videoDur:"12 min · y por partes",actualizado:"2026-12-03"}),
+P("lastimo-jesus",{tipo:"Guion de video",titulo:"Lo que te lastimó no era Jesús",mini:"img/v-lastimo-jesus.jpg",libros:["jn"],temas:["heridas"],video:A+"VYf2vJR4TPRUoP6TYFxj8p",videoDur:"4 min · y por partes",actualizado:"2026-12-02"}),
+P("profetas-lectura",{tipo:"Texto breve",titulo:"No adivina. Avisa. Los profetas, uno por uno",mini:"img/v-profetas-lectura.jpg",nivel:1,leer:"Leer la lectura",libros:["is","jr","lm","ez","dn","os","jl","am","abd","jon","mi","na","ha","sof","ag","za","ml"],url:A+"1FtcM3kwgdr6ZqFWDTrrFw",video:A+"QnqKN9aoFdtxAeBtpoqUtf",videoDur:"10 min · y por partes",actualizado:"2026-11-26"}),
+P("hernan-v2",{tipo:"Adaptación narrativa",titulo:"A lo Hernán",nivel:1,sigue:"ester-volumen",libros:["est"],url:A+"CtwsLTy8oyTg8cor9pMqdL",video:A+"R8d3HUTDbBunsbjhnba7vY",videoDur:"1:55",actualizado:"2026-11-01"}),
+P("jesus-guia",{tipo:"Guía de estudio",titulo:"Jesús en cuatro columnas — Guía de estudio",etiqueta:"Borrador",libros:["mt","mc","lc","jn"],url:A+"1JMX36865gGDq1P4jzGGxi",actualizado:"2026-10-13"}),
+P("job-volumen",{tipo:"Volumen de la serie",titulo:"El hombre que le hizo juicio a Dios",libros:["jb"],url:A+"Fih2dkhUpBAZ4czoF5JsLB",video:A+"Gp3cUJwbxE8wiEhnMrLx8s",videoDur:"4:22",actualizado:"2026-11-24"}),
+P("historia-cinco-protestantismos",{tipo:"Guion de video",titulo:"Cinco protestantismos",mini:"img/v-historia-cinco-protestantismos.jpg",temas:["historia-iglesia"],video:A+"FzHW2mEvdiuXxvdowWgKtU",videoDur:"16 min · y por partes",actualizado:"2026-11-24"}),
+P("juegos-app",{tipo:"Juegos",titulo:"Juegos bíblicos",mini:"img/v-juegos-app.jpg",temas:["mero"],url:A+"A9Ce7EDgAMVgzJb6Mch8aE",video:A+"JMEkH2d39Pt1zKDxZEyaFT",videoDur:"1:48",actualizado:"2026-11-17"}),
+P("linea-tiempo-iglesia",{tipo:"Texto breve",titulo:"Línea de tiempo de la Iglesia",intro:"Cada episodio de Church Story en su lugar del tiempo, con las ramas de la Iglesia corriendo una al lado de la otra.",temas:["historia-iglesia"],url:A+"8kVi45A4xMqZyP9BdajLpm",actualizado:"2026-11-19"}),
+P("mero-dos-puertas",{tipo:"Texto breve",titulo:"MERO — La mesa de las dos puertas",mini:"img/v-mero-dos-puertas.jpg",tapa:"img/t-mero-dos-puertas.jpg",temas:["mero"],url:A+"1inVjdgrtXnJtDQvNV9j8X",video:A+"BS2BFUL4tRNL4m8Cf1G3n1",videoDur:"3 × ~1 min",actualizado:"2026-11-17"}),
+P("mero-nombre",{tipo:"Guion de video",titulo:"MERO — De dónde viene el nombre",mini:"img/v-mero-nombre.jpg",temas:["mero"],video:A+"Ffe664By8cc4y1xTQDngb7",videoDur:"1:03",actualizado:"2026-11-17"}),
+P("mero-reglas-futbol",{local:"reglas",tipo:"Guion de video",titulo:"MERO — Las reglas del fútbol",leer:"Leer las reglas, con fuentes",mini:"img/v-mero-reglas-futbol.jpg",tapa:"img/t-mero-reglas-futbol.jpg",temas:["mero"],url:A+"5Zk7x9Bh6AG2DeWn3cHyzq",video:A+"X3ofuqd3ZkJTVPF63RPCe4",videoDur:"5 × ~20 s",actualizado:"2026-11-19"}),
+P("mero-rol-atalaya",{tipo:"Protocolo del grupo",titulo:"El rol de Atalaya",visibilidad:"Interna",mini:"img/v-mero-rol-atalaya.jpg",temas:["mero"],video:A+"SJCd7EWC9seLeb6tcTHHJ1",videoDur:"1:28",actualizado:"2026-11-17"}),
+P("nehemias-guia",{tipo:"Guía de estudio",titulo:"Nehemías — guía histórico-crítica antes de leer",etiqueta:"Borrador",libros:["esd","ne"],url:A+"9CYZChuRL4g6DmoArVkFdK",actualizado:"2026-11-07"}),
+P("otros-rapto",{tipo:"Texto breve",titulo:"Resumen de la charla: del rapto a la vida concreta",temas:["ecumenismo"],url:A+"TfWDPGbMYRqD8X2DG3UMth",actualizado:"2026-10-09"}),
+P("otros-spiderman",{tipo:"Texto breve",titulo:"Los dos Spider-Man: espejos para bajar el tono",temas:["ecumenismo"],url:A+"DeGA567FwLQvkVSDQSRuMU",actualizado:"2026-10-08"}),
+P("pablo-guia",{local:"pablo-guia",tipo:"Guía de estudio",titulo:"Pablo de Tarso — Guía de estudio histórico-crítica",etiqueta:"Estudio en curso",intro:"Ya trabajado: cómo se fechan los hechos, Pablo antes de las cartas, qué era una carta, cómo se decide qué escribió, 1 Tesalonicenses, Gálatas, la historia de cómo se lo estudió y las trampas de método. Falta: el resto de las cartas (Corintios, Filipenses, Filemón, Romanos y las discutidas) y el final de Pablo. Lo que todavía no se trabajó está en la guía como borrador.",libros:PABLO,url:A+"2CJ61KSqkBwWL5b9mU8Hvx",actualizado:"2026-11-14"}),
+P("pablo-volumen",{tipo:"Volumen de la serie",titulo:"Pablo y la Iglesia primitiva",libros:PABLO,url:A+"CtssYZWHCd6aYLRLJZyYER",actualizado:"2026-10-01"}),
+P("pentateuco-diez-mandamientos-lavand",{tipo:"Texto breve",titulo:"No se puede hacer más lento — Las mismas diez palabras",libros:["ex","dt"],temas:["ecumenismo","miscelanea","mandamientos"],url:A+"FMHDcNAaD2aaJaf4auFW8p",video:A+"Vy4y9c7tRcNy9FEqUqsatW",videoDur:"1:45",actualizado:"2026-11-17"}),
+P("pentateuco-filacterias-casciari",{tipo:"Volumen de la serie",titulo:"¿Instrumento o amuleto? — Filacterias",libros:["dt","gn","ex","lv","nm","2r","jr","os","mt","mc","lc","jn","heb"],temas:["miscelanea","ecumenismo","filacterias"],url:A+"4nVhd2qTn7gFye1aqouzWZ",video:A+"FUDDaeRw6qjeCFtMruTvWZ",videoDur:"5 min",actualizado:"2026-11-12"}),
+P("pentateuco-guia",{tipo:"Guía de estudio",titulo:"Moisés y la Torá: guía de estudio",biblia:true,nivel:2,libros:["gn","ex","lv","nm","dt"],url:A+"71V5UULUzUySioEuiUCkLz",actualizado:"2026-11-04"}),
+P("pentateuco-nunca-entera",{tipo:"Volumen de la serie",titulo:"Nunca nos la contaron entera — Moisés y los cinco libros que leía Jesús",nivel:1,sigue:"pentateuco-guia",libros:["gn","ex","lv","nm","dt"],temas:["miscelanea"],url:A+"VwPNwPp3vgdoJyGw5NvBAA",actualizado:"2026-11-13"}),
+P("ref-church-story",{tipo:"Referencia externa",titulo:"Church Story",autor:"Lo de Davi (David Di Marco)",aviso:"es divulgación, no un curso académico. Ideal para arrancar; si querés ir más a fondo, sumá otras fuentes.",estado:"Listo",nota:"La recomendamos. De lo que vimos en español, es la mejor serie para recorrer la historia de la Iglesia: la cuenta episodio por episodio, con líneas de tiempo, mapas y gráficos, y habla de todas las tradiciones con respeto, algo raro en el género. Llega hasta la historia argentina, como el avivamiento de Tommy Hicks en 1954.",temas:["historia-iglesia"],url:"https://www.youtube.com/playlist?list=PLW9v-smDgGJlHKaOhShgS_sih5DEG13zS",actualizado:"2026-11-19"})
+],temas:[
+{id:"adoracion",nombre:"Adoración y música",descripcion:"Lecturas críticas sobre alabanza y el equipo de música.",estado:"Activo",orden:5},
+{id:"ecumenismo",nombre:"Ecumenismo y el grupo de estudio",descripcion:"La fe como fútbol: hablar del juego sin importar la camiseta, y el grupo que nace de ahí.",estado:"Activo",orden:1},
+{id:"eucaristia",nombre:"Eucaristía",descripcion:"La cena que todos los cristianos repiten, cada uno a su manera, para cumplir el \"hagan esto en memoria de mí\".",estado:"Activo",orden:3},
+{id:"filacterias",nombre:"Filacterias",descripcion:"¿Instrumento o amuleto?",estado:"Activo",orden:7},
+{id:"halloween",nombre:"Halloween y los evangélicos",descripcion:"Por qué los evangélicos hacen campaña contra Halloween.",estado:"Activo",orden:2},
+{id:"historia-iglesia",nombre:"Historia de la Iglesia",descripcion:"¿Cómo llegamos hasta acá?",estado:"Activo",orden:9},
+{id:"mandamientos",nombre:"Los Diez Mandamientos",descripcion:"¿Por qué tu cuarto mandamiento no es el mío?",estado:"Activo",orden:8},
+{id:"traducciones",nombre:"Traducciones de la Biblia",descripcion:"¿Cuál es la mejor Biblia?",estado:"Activo",orden:10},
+{id:"heridas",nombre:"Cuando la iglesia lastima",descripcion:"¿Y si lo que me lastimó no era Jesús?",estado:"Activo",orden:11},
+{id:"discusiones",nombre:"Reflexión sobre discusiones entre iglesias",descripcion:"¿Por qué discuten las iglesias?",estado:"Activo",orden:12},
+{id:"mero",nombre:"MERO",descripcion:"",estado:"Activo",orden:4},
+{id:"miscelanea",nombre:"Miscelánea",descripcion:"",estado:"Activo",orden:6}
+]};
+let rows=SNAP.piezas.slice(), temas=SNAP.temas.slice(), notas=[], devs=[], draft={}, gotPiezas=true, readOnly=false, pub=true, db=null;
+const $=s=>document.querySelector(s);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+const arr=v=>Array.isArray(v)?v:[];
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function fmtDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?`${+m[3]} ${MESES[+m[2]-1]} ${m[1]}`:"";}
+function safeUrl(u){return typeof u==="string"&&/^https:\/\/(claude\.ai|www\.youtube\.com|youtu\.be)\//.test(u)?u:null;}
+const REFS_ON=[];function safeExt(u){return typeof u==="string"&&/^https:\/\/[^\s]+$/.test(u)&&REFS_ON.includes(u)?u:null;}
+const JUEGOS_URL="juegos/";
+const BIBLIA_URL="https://heartofworship.com/study";
+const QUIENES=["mero-nombre","mero-reglas-futbol","ecu-afa","mero-rol-atalaya","mero-dos-puertas"];
+const TEMA_PORTADA="mero";
+/* Modo visitante (pub): no ve lo interno, ni guiones sin video, tapas, taller o versiones anteriores */
+const esInterna=r=>r.visibilidad==="Interna"||r.vigente===false||r.tipo==="Portada"||r.tipo==="Taller"||(r.tipo==="Guion de video"&&!safeUrl(r.video));
+const visible=r=>!r.oculto&&(!pub||(r.visibilidad==="Pública"&&!esInterna(r)));
+const TEMAS_OCULTOS=["mero","miscelanea"];
+const deLibro=id=>rows.filter(r=>arr(r.libros).includes(id)&&visible(r));
+const deTema=id=>rows.filter(r=>arr(r.temas).includes(id)&&visible(r));
+const sinUbicar=()=>rows.filter(r=>!arr(r.libros).length&&!arr(r.temas).length&&visible(r));
+const plural=(n,a,b)=>n===1?`1 ${a}`:`${n} ${b}`;
+const notasDe=ref=>notas.filter(n=>n.ref===ref&&(!pub||n.visibilidad==="Pública"));
+
+/* Folders descargables: PDF por la descarga de la página; si no está disponible, el enlace abre la imagen */
+let dl=null;
+try{if(window.claude&&typeof window.claude.use==="function")window.claude.use("downloads").then(x=>{dl=x;}).catch(()=>{});}catch(_){}
+async function bajarFolder(ev,f){
+  if(!dl)return;
+  ev.preventDefault();
+  try{const r=await fetch("ayuda/"+f+".pdf");if(!r.ok)throw new Error("fetch");await dl.save({filename:"MERO-"+f+".pdf",data:await r.blob()});}
+  catch(e){if(e&&e.code==="declined")return;toast("No se pudo descargar.");}
+}
+let toastT;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200);}
+
+/* El botón de edición solo aparece en el dispositivo que entró una vez con #editar */
+let admin=false;
+$("#pub").hidden=!admin;
+$("#pub").setAttribute("aria-pressed",String(!pub));
+$("#pub").addEventListener("click",()=>{pub=!pub;$("#pub").setAttribute("aria-pressed",String(!pub));try{localStorage.setItem("mero-edit",pub?"0":"1");}catch(_){}render();});
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0);});
+
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith("libro-")&&LIBRO[h.slice(6)])return {v:"libro",id:h.slice(6)};
+  if(h.startsWith("tema-"))return {v:"tema",id:h.slice(5)};
+  if(h==="temario"||h==="iglesia")return {v:"temario"};
+  if(h==="devoluciones")return {v:"devoluciones"};
+  if(h==="biblia")return {v:"biblia"};
+  if(h==="juegos")return {v:"juegos"};
+  if(h==="quienes")return {v:"quienes"};
+  if(h.startsWith("leer-")&&TEXTOS_ON.includes(h.slice(5)))return {v:"leer",id:h.slice(5)};
+  return {v:"inicio"};
+}
+
+async function save(id,field,value,sel){
+  if(!db)return;
+  sel.disabled=true;
+  const write=()=>db.doc("piezas/"+id).update({[field]:value});
+  try{await write();toast("Guardado");}
+  catch(e){
+    if(e&&e.code==="invalid_argument"){readOnly=true;toast("No tenés permiso para cambiar el índice");render();}
+    else if(e&&e.code==="unavailable"){
+      await new Promise(r=>setTimeout(r,600+Math.random()*600));
+      try{await write();toast("Guardado");}catch(_){toast("No se pudo guardar. Probá de nuevo en un rato.");}
+    }else toast("No se pudo guardar. Probá de nuevo en un rato.");
+  }finally{sel.disabled=false;}
+}
+
+function makeSelect(r,field,opts,cls,label){
+  const wrap=el("span");
+  if(readOnly){const s=el("span","ro",r[field]||"—");if(cls==="vis")s.dataset.v=r[field];wrap.append(s);return wrap;}
+  const id=`${field}-${r.id}`;
+  const lab=el("label","sr",label);lab.htmlFor=id;
+  const s=el("select",cls);s.id=id;
+  for(const o of opts){const op=el("option",null,o);op.value=o;if(r[field]===o)op.selected=true;s.append(op);}
+  if(!opts.includes(r[field])){const op=el("option",null,r[field]||"—");op.value=r[field]||"";op.selected=true;s.prepend(op);}
+  if(cls==="vis")s.dataset.v=r[field];
+  s.addEventListener("change",()=>{if(cls==="vis")s.dataset.v=s.value;save(r.id,field,s.value,s);});
+  wrap.append(lab,s);return wrap;
+}
+
+/* Libros que viven dentro de MERO (campo local): se leen acá mismo, sin salir ni pedir cuenta */
+function linkTo(a,r,url){if(r&&r.local){a.href="#leer-"+r.local;}else{a.href=url;a.target="_blank";a.rel="noopener";}}
+function viewLeer(id){
+  const d=el("section","detail");
+  const volver=()=>{const b=el("a","back","← Volver");b.href="#biblia";b.addEventListener("click",e=>{if(history.length>1){e.preventDefault();history.back();}});return b;};
+  const art=el("article","libro");art.append(el("p","status","Abriendo…"));
+  d.append(volver(),art);
+  fetch("libros/"+id+".html").then(r=>{if(!r.ok)throw new Error("x");return r.text();}).then(t=>{art.innerHTML=t;for(const a of art.querySelectorAll("a[href^='http']")){a.target="_blank";a.rel="noopener";}d.append(volver());}).catch(()=>{art.replaceChildren(el("p","empty","No se pudo abrir este texto. Probá de nuevo en un rato."));});
+  return d;
+}
+
+function card(r){
+  const li=el("li","card");
+  const main=el("div","main");
+  const url=r.tipo==="Referencia externa"?safeExt(r.url):safeUrl(r.url);
+  const a=el(url?"a":"span","title",r.titulo||"Sin título");
+  if(url)linkTo(a,r,url);
+  main.append(a);
+  extras(r,main);
+  if(pub&&r.tipo!=="Referencia externa"){li.append(main);return li;}
+  const vid=safeUrl(r.video);
+  if(vid){
+    const acts=el("div","acts");
+    const v=el("a","btn","▶ Ver el video"+(r.videoDur?" · "+r.videoDur:""));v.href=vid;v.target="_blank";v.rel="noopener";
+    acts.append(v);
+    if(url){const l=el("a","btn ghost","Leer el libro");l.href=url;l.target="_blank";l.rel="noopener";acts.append(l);}
+    main.append(acts);
+  }
+  const meta=el("div","meta");
+  meta.append(el("span",null,r.tipo||"Sin tipo"));
+  if(r.actualizado)meta.append(el("span",null,"· "+fmtDate(r.actualizado)));
+  if(pub)meta.append(el("span",null,"· "+(r.estado||"")));
+  main.append(meta);
+  if(r.tipo==="Referencia externa"){
+    main.append(el("span","tag ext","Fuente externa · sin procesar"));
+    if(r.autor)main.append(el("div","meta","De "+r.autor));
+    main.append(el("p","aviso",r.aviso?"Cuidado: "+r.aviso:"Todavía no cargaste a qué tener cuidado."));
+  }
+  const libs=arr(r.libros).filter(id=>LIBRO[id]);
+  if(libs.length>1)main.append(el("div","meta","Abarca: "+libs.map(id=>LIBRO[id].ab).join(" · ")));
+  if(r.vigente===false)main.append(el("span","tag","Versión anterior"));
+  if(r.pregunta)main.append(el("p","q",r.pregunta));
+  else if(r.tipo==="Volumen de la serie"&&r.vigente!==false)main.append(el("p","q missing","Pregunta central sin definir"));
+  if(r.nota)main.append(el("p","note",r.nota));
+  li.append(main);
+  if(!pub){
+    const ctrl=el("div","ctrl");
+    ctrl.append(makeSelect(r,"visibilidad",VIS,"vis","Visibilidad"),makeSelect(r,"estado",ESTADOS,"est","Estado"));
+    li.append(ctrl);
+  }
+  return li;
+}
+
+function extras(r,main){
+  const tags=[];
+  if(r.nivel===1)tags.push(["Para arrancar","tag lvl"]);
+  if(r.nivel===2)tags.push(["Para ir más hondo","tag lvl"]);
+  if(r.etiqueta)tags.push([r.etiqueta,"tag"]);
+  if(tags.length){const row=el("div","tags");for(const [t,c] of tags)row.append(el("span",c,t));main.append(row);}
+  if(r.intro)main.append(el("p","note",r.intro));
+  const nx=r.sigue&&rows.find(x=>x.id===r.sigue&&visible(x));
+  const nu=nx&&safeUrl(nx.url);
+  if(nu){const ac=el("div","acts");const b=el("a","btn ghost","Seguí con: "+(nx.titulo||"")+" →");linkTo(b,nx,nu);ac.append(b);main.append(ac);}
+}
+function avisoBiblia(){const p=el("p","aviso","Mejor que seguir leyendo esto: andá a la fuente. Leé la Biblia, y lo que no entiendas llevalo a tu líder. ");const a=el("a",null,"Ver Biblia →");a.href=BIBLIA_URL;a.target="_blank";a.rel="noopener";p.append(a);return p;}
+
+const nv=r=>typeof r.nivel==="number"?r.nivel:3;
+function sorted(list){
+  return list.slice().sort((x,y)=>{
+    if(nv(x)!==nv(y))return nv(x)-nv(y);
+    const tx=TIPOS.indexOf(x.tipo),ty=TIPOS.indexOf(y.tipo);
+    if(tx!==ty)return (tx<0?99:tx)-(ty<0?99:ty);
+    if((x.vigente===false)!==(y.vigente===false))return x.vigente===false?1:-1;
+    return String(y.actualizado||"").localeCompare(String(x.actualizado||""));
+  });
+}
+function cardList(list){const ul=el("ul","cards");for(const r of sorted(list))ul.append(card(r));return ul;}
+
+const IMGS=["img/biblia.jpg", "img/juegos.jpg", "img/temario.jpg"];function imgPath(p){return typeof p==="string"&&/^img\/[\w-]+\.jpg$/.test(p)&&IMGS.includes(p)?p:null;}
+function mini(p,label){const a=el("a","btn ghost");const s=imgPath(p);if(s){a.className="mini";const i=el("img");i.src=s;i.alt="";i.loading="lazy";a.append(i);}a.append(el("span",null,label));return a;}
+function videoList(vs,soloVideo){
+  const ol=el("ol","cards");
+  vs.forEach((r,i)=>{
+    const li=el("li","card");const box=el("div","main");
+    const t=el("a","title","▶ "+(vs.length>1?(i+1)+". ":"")+(r.titulo||"Sin título"));t.href=safeUrl(r.video);t.target="_blank";t.rel="noopener";
+    box.append(t);
+    if(r.videoDur)box.append(el("div","meta",r.videoDur));
+    const acts=el("div","acts");
+    if(imgPath(r.mini)){const pv=mini(r.mini,"▶ Ver el video");pv.href=safeUrl(r.video);pv.target="_blank";pv.rel="noopener";acts.append(pv);}
+    const nx=vs[i+1];
+    if(nx){const n=mini(nx.mini,"Siguiente video →");n.href=safeUrl(nx.video);n.target="_blank";n.rel="noopener";acts.append(n);}
+    const u=soloVideo||(pub&&r.visibilidad!=="Pública")?null:safeUrl(r.url);
+    if(u){const l=mini(r.tapa,r.leer||"Leer el libro");linkTo(l,r,u);acts.append(l);}
+    if(acts.children.length)box.append(acts);
+    li.append(box);ol.append(li);
+  });
+  return ol;
+}
+function bloques(list,vacio){
+  const f=document.createDocumentFragment();
+  const qi=r=>{const i=QUIENES.indexOf(r.id);return i<0?99:i;};
+  const vs=sorted(list).filter(r=>safeUrl(r.video)).sort((a,b)=>qi(a)-qi(b));
+  const ls=pub?list.filter(r=>r.url):list;
+  if(vs.length)f.append(el("h3","subhead","Videos"),videoList(vs));
+  if(list.some(r=>r.biblia))f.append(avisoBiblia());
+  if(ls.length)f.append(el("h3","subhead",pub?"Libros":"Piezas"),cardList(ls));
+  if(!vs.length&&!ls.length)f.append(el("p","empty",vacio));
+  return f;
+}
+function viewJuegos(){
+  const d=el("section","detail");
+  const head=el("div","dhead");head.append(el("h2",null,"Juegos"));d.append(head);
+  const j=rows.find(r=>r.id==="juegos-app");
+  if(j&&safeUrl(j.video))d.append(el("h3","subhead","Videos"),videoList([j],true));
+  const acts=el("div","acts");
+  const b=el("a","btn","Jugar");b.href=JUEGOS_URL;
+  acts.append(b);d.append(acts);
+  return d;
+}
+
+function starter(texto){
+  const box=el("div","starter");
+  const b=el("button","btn","Empezar uno nuevo");b.type="button";
+  const out=el("textarea");out.readOnly=true;out.rows=3;out.id="arranque";out.value=texto;out.hidden=true;
+  b.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(texto);toast("Copiado. Pegalo en un chat nuevo de Claude");}
+    catch(_){out.hidden=false;out.select();toast("Copiá el texto y pegalo en un chat nuevo");}
+  });
+  box.append(b,el("span","hint","Copia un arranque para pegar en un chat nuevo de Claude."),out);
+  return box;
+}
+
+function notaCard(n){
+  const c=el("div","nota");
+  c.append(el("p",null,n.texto||""));
+  const row=el("div","row");
+  row.append(el("span","meta",fmtDate(n.creado)));
+  if(!pub){
+    if(readOnly){const s=el("span","ro",n.visibilidad||"—");s.dataset.v=n.visibilidad;row.append(s);}
+    else{
+      const lab=el("label","sr","Visibilidad de la nota");lab.htmlFor="nv-"+n.id;
+      const s=el("select");s.id="nv-"+n.id;s.dataset.v=n.visibilidad;
+      for(const o of ["Pública","Interna"]){const op=el("option",null,o);op.value=o;if(n.visibilidad===o)op.selected=true;s.append(op);}
+      s.addEventListener("change",async()=>{
+        s.dataset.v=s.value;s.disabled=true;
+        try{await db.doc("notas/"+n.id).update({visibilidad:s.value});toast("Guardado");}
+        catch(_){toast("No se pudo guardar. Probá de nuevo en un rato.");}
+        finally{s.disabled=false;}
+      });
+      const del=el("button","del","Borrar");del.type="button";
+      let armed=false,tm;
+      del.addEventListener("click",async()=>{
+        if(!armed){armed=true;del.textContent="¿Seguro? Tocá de nuevo";tm=setTimeout(()=>{armed=false;del.textContent="Borrar";},3000);return;}
+        clearTimeout(tm);
+        try{await db.doc("notas/"+n.id).delete();toast("Nota borrada");}
+        catch(_){toast("No se pudo borrar. Probá de nuevo en un rato.");}
+      });
+      row.append(lab,s,del);
+    }
+  }
+  c.append(row);return c;
+}
+
+function notesBlock(ref,label){
+  const list=notasDe(ref).slice().sort((a,b)=>String(b.creado||"").localeCompare(String(a.creado||"")));
+  const box=el("section","notes");
+  box.append(el("h3","subhead","Notas"));
+  if(!pub&&!readOnly){
+    const lab=el("label","sr","Nueva nota");
+    const ta=el("textarea","compose");ta.id="nota-"+ref;lab.htmlFor=ta.id;ta.rows=3;
+    ta.placeholder=`Anotá lo que se te ocurra sobre ${label}`;ta.value=draft[ref]||"";
+    const grow=()=>{ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight+2,Math.round(window.innerHeight*0.5))+"px";};
+    ta.addEventListener("input",()=>{draft[ref]=ta.value;grow();});
+    ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();add.click();}});
+    setTimeout(grow,0);
+    const add=el("button","btn","Guardar nota");add.type="button";
+    add.addEventListener("click",async()=>{
+      const texto=(draft[ref]||"").trim();if(!texto||!db)return;
+      add.disabled=true;
+      try{await db.collection("notas").add({ref,texto,visibilidad:"Interna",creado:new Date().toISOString()});draft[ref]="";ta.value="";toast("Nota guardada como Interna");}
+      catch(e){if(e&&e.code==="invalid_argument"){readOnly=true;toast("No tenés permiso para anotar");render();}else toast("No se pudo guardar. Probá de nuevo en un rato.");}
+      finally{add.disabled=false;}
+    });
+    const bar=el("div","compose-bar");
+    bar.append(add,el("span","hint","Para dictar, tocá el micrófono del teclado del celular."));
+    box.append(lab,ta,bar);
+  }
+  if(!list.length)box.append(el("p","empty",pub?"Sin notas públicas.":"Todavía no anotaste nada acá. Cada nota nueva arranca como Interna."));
+  for(const n of list)box.append(notaCard(n));
+  return box;
+}
+
+const temaDraft={open:false,nombre:"",descripcion:"",estado:"Activo"};
+function temaForm(){
+  const dr=temaDraft;
+  const det=el("details","refform");det.open=dr.open;
+  det.addEventListener("toggle",()=>{dr.open=det.open;});
+  det.append(el("summary",null,"Agregar tema"));
+  const box=el("div","refbox");
+  const mk=(k,ph)=>{const lab=el("label","sr",ph);const i=el("input");i.type="text";i.id="tema-nuevo-"+k;lab.htmlFor=i.id;i.placeholder=ph;i.value=dr[k];i.addEventListener("input",()=>{dr[k]=i.value;});box.append(lab,i);};
+  mk("nombre","Nombre del tema (ej. Eucaristía)");mk("descripcion","Una línea que lo describa");
+  const lab=el("label","sr","Estado del tema");const s=el("select");s.id="tema-nuevo-estado";lab.htmlFor=s.id;
+  for(const o of ["Activo","Pendiente"]){const op=el("option",null,o);op.value=o;if(dr.estado===o)op.selected=true;s.append(op);}
+  s.addEventListener("change",()=>{dr.estado=s.value;});
+  const btn=el("button","btn","Guardar tema");btn.type="button";
+  btn.addEventListener("click",async()=>{
+    const nombre=dr.nombre.trim();
+    if(!nombre){toast("Falta el nombre del tema");return;}
+    if(!db)return;
+    let id=norm(nombre).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"tema";
+    if(temas.some(t=>t.id===id))id+="-"+Date.now().toString(36);
+    const orden=Math.max(0,...temas.map(t=>t.orden||0))+1;
+    btn.disabled=true;
+    try{
+      await db.doc("temas/"+id).set({nombre,descripcion:dr.descripcion.trim(),estado:dr.estado,orden});
+      Object.assign(dr,{open:false,nombre:"",descripcion:"",estado:"Activo"});
+      toast("Tema guardado");render();
+    }catch(e){
+      if(e&&e.code==="invalid_argument"){readOnly=true;toast("No tenés permiso para agregar");render();}
+      else toast("No se pudo guardar. Probá de nuevo en un rato.");
+    }finally{btn.disabled=false;}
+  });
+  box.append(lab,s,btn);det.append(box);return det;
+}
+
+const refDraft={};
+function refForm(ref,label){
+  const dr=refDraft[ref]||(refDraft[ref]={open:false,url:"",autor:"",titulo:"",aviso:""});
+  const det=el("details","refform");det.open=dr.open;
+  det.addEventListener("toggle",()=>{dr.open=det.open;});
+  det.append(el("summary",null,label||"Agregar referencia externa"));
+  const box=el("div","refbox");
+  box.append(el("p","hint","Se cita tal cual, sin resumirla ni reescribirla: solo el link, quién la hace y a qué tener cuidado."));
+  for(const [k,ph,type] of [["url","Link (https://…)","url"],["autor","Quién la hace (canal o autor)","text"],["titulo","Título de la clase o del material","text"]]){
+    const lab=el("label","sr",ph);const i=el("input");i.type=type;i.id=`ref-${ref}-${k}`;lab.htmlFor=i.id;i.placeholder=ph;i.value=dr[k];
+    i.addEventListener("input",()=>{dr[k]=i.value;});box.append(lab,i);
+  }
+  const lab=el("label","sr","A qué tener cuidado");const ta=el("textarea");ta.id=`ref-${ref}-aviso`;lab.htmlFor=ta.id;ta.rows=2;
+  ta.placeholder="A qué tener cuidado (enfoque, sesgo, algo que no coincide con tu criterio)";ta.value=dr.aviso;
+  ta.addEventListener("input",()=>{dr.aviso=ta.value;});
+  const btn=el("button","btn","Guardar referencia");btn.type="button";
+  btn.addEventListener("click",async()=>{
+    const url=dr.url.trim(),titulo=dr.titulo.trim();
+    if(!safeExt(url)){toast("El link tiene que empezar con https://");return;}
+    if(!titulo){toast("Falta el título");return;}
+    if(!db)return;
+    btn.disabled=true;
+    const k=ref.indexOf("-"),kind=ref.slice(0,k),id=ref.slice(k+1);
+    try{
+      await db.collection("piezas").add({tipo:"Referencia externa",titulo,autor:dr.autor.trim(),url,aviso:dr.aviso.trim(),libros:kind==="libro"?[id]:[],temas:kind==="tema"?[id]:[],estado:"Listo",visibilidad:"Interna",vigente:true,pregunta:"",nota:"",actualizado:new Date().toISOString().slice(0,10)});
+      refDraft[ref]={open:true,url:"",autor:"",titulo:"",aviso:""};
+      toast("Referencia guardada como Interna");render();
+    }catch(e){
+      if(e&&e.code==="invalid_argument"){readOnly=true;toast("No tenés permiso para agregar");render();}
+      else toast("No se pudo guardar. Probá de nuevo en un rato.");
+    }finally{btn.disabled=false;}
+  });
+  box.append(lab,ta,btn);det.append(box);return det;
+}
+
+const ORIGENES=["Formulario","YouTube","WhatsApp","Grupo","Otro"];
+const DEV_ESTADOS=["Nueva","Leída","Respondida","Incorporada"];
+const devDraft={open:false,texto:"",origen:"Formulario",ref:"",nombre:"",figurar:false};
+
+function secLabel(ref){
+  if(typeof ref!=="string"||!ref)return "Sin sección";
+  const k=ref.indexOf("-"),kind=ref.slice(0,k),id=ref.slice(k+1);
+  if(kind==="libro"&&LIBRO[id])return LIBRO[id].nm;
+  if(kind==="tema"){const t=temas.find(x=>x.id===id);return t?(t.nombre||id):id;}
+  return "Sin sección";
+}
+
+function devForm(){
+  const dr=devDraft;
+  const det=el("details","refform");det.open=dr.open;
+  det.addEventListener("toggle",()=>{dr.open=det.open;});
+  det.append(el("summary",null,"Agregar devolución a mano"));
+  const box=el("div","refbox");
+  box.append(el("p","hint","Para lo que llega por otro lado: un comentario de YouTube, un mensaje de WhatsApp, algo que dijeron en el grupo."));
+  const lt=el("label","sr","Mensaje");const ta=el("textarea");ta.id="dev-texto";lt.htmlFor=ta.id;ta.rows=3;
+  ta.placeholder="El mensaje, tal cual lo escribieron";ta.value=dr.texto;ta.addEventListener("input",()=>{dr.texto=ta.value;});
+  box.append(lt,ta);
+  const lo=el("label","sr","Origen");const so=el("select");so.id="dev-origen";lo.htmlFor=so.id;
+  for(const o of ORIGENES){const op=el("option",null,o);op.value=o;if(dr.origen===o)op.selected=true;so.append(op);}
+  so.addEventListener("change",()=>{dr.origen=so.value;});
+  const ls=el("label","sr","Sección");const ss=el("select");ss.id="dev-ref";ls.htmlFor=ss.id;
+  const op0=el("option",null,"Sin sección");op0.value="";ss.append(op0);
+  const gt=el("optgroup");gt.label="Temas";
+  for(const t of temas){const op=el("option",null,t.nombre||t.id);op.value="tema-"+t.id;gt.append(op);}
+  ss.append(gt);
+  for(const T of CANON){const g=el("optgroup");g.label=T.t;for(const gr of T.grupos)for(const [id,,nm] of gr.l){const op=el("option",null,nm);op.value="libro-"+id;g.append(op);}ss.append(g);}
+  ss.value=dr.ref;ss.addEventListener("change",()=>{dr.ref=ss.value;});
+  box.append(lo,so,ls,ss);
+  for(const [k,ph,type] of [["nombre","Nombre (solo si aceptó figurar)","text"]]){
+    const lab=el("label","sr",ph);const i=el("input");i.type=type;i.id="dev-"+k;lab.htmlFor=i.id;i.placeholder=ph;i.value=dr[k];
+    i.addEventListener("input",()=>{dr[k]=i.value;});box.append(lab,i);
+  }
+  const chk=el("label","chk");const cb=el("input");cb.type="checkbox";cb.id="dev-figurar";cb.checked=dr.figurar;
+  cb.addEventListener("change",()=>{dr.figurar=cb.checked;});
+  chk.append(cb,document.createTextNode(" Aceptó figurar como colaborador"));
+  const btn=el("button","btn","Guardar devolución");btn.type="button";
+  btn.addEventListener("click",async()=>{
+    const texto=dr.texto.trim();
+    if(!texto){toast("Falta el mensaje");return;}
+    if(!db)return;
+    btn.disabled=true;
+    try{
+      await db.collection("devoluciones").add({texto,origen:dr.origen,ref:dr.ref,nombre:dr.nombre.trim(),figurar:dr.figurar,estado:"Nueva",creado:new Date().toISOString()});
+      Object.assign(dr,{texto:"",nombre:"",figurar:false,open:true});
+      toast("Devolución guardada");render();
+    }catch(e){
+      if(e&&e.code==="invalid_argument"){readOnly=true;toast("No tenés permiso para agregar");render();}
+      else toast("No se pudo guardar. Probá de nuevo en un rato.");
+    }finally{btn.disabled=false;}
+  });
+  box.append(chk,btn);det.append(box);return det;
+}
+
+function devCard(d){
+  const c=el("div","nota");
+  c.append(el("p",null,d.texto||""));
+  c.append(el("div","meta",[fmtDate(d.creado),d.origen||"",secLabel(d.ref)].filter(Boolean).join(" · ")));
+  const who=[d.nombre].filter(Boolean);
+  if(who.length)c.append(el("div","meta","De: "+who.join(" · ")));
+  const row=el("div","row");
+  row.append(el("span",d.figurar?"tag ext":"tag",d.figurar?"Acepta figurar":"No figura"));
+  if(!readOnly){
+    const lab=el("label","sr","Estado");const s=el("select");s.id="devest-"+d.id;lab.htmlFor=s.id;
+    for(const o of DEV_ESTADOS){const op=el("option",null,o);op.value=o;if(d.estado===o)op.selected=true;s.append(op);}
+    s.addEventListener("change",async()=>{
+      s.disabled=true;
+      try{await db.doc("devoluciones/"+d.id).update({estado:s.value});toast("Guardado");}
+      catch(_){toast("No se pudo guardar. Probá de nuevo en un rato.");}
+      finally{s.disabled=false;}
+    });
+    const del=el("button","del","Borrar");del.type="button";
+    let armed=false,tm;
+    del.addEventListener("click",async()=>{
+      if(!armed){armed=true;del.textContent="¿Seguro? Tocá de nuevo";tm=setTimeout(()=>{armed=false;del.textContent="Borrar";},3000);return;}
+      clearTimeout(tm);
+      try{await db.doc("devoluciones/"+d.id).delete();toast("Devolución borrada");}
+      catch(_){toast("No se pudo borrar. Probá de nuevo en un rato.");}
+    });
+    row.append(lab,s,del);
+  }
+  c.append(row);return c;
+}
+
+function viewDev(){
+  const d=el("section","detail");
+  d.append(el("p","hint","Acá queda lo que la gente te escribe. Acá no se guardan mails ni datos personales: el mail vive solo en tu casilla y se usa solo para responder. Esta pestaña nunca sale en la edición pública: no compartas este índice."));
+  const colabs=[...new Set(devs.filter(x=>x.figurar&&x.nombre).map(x=>String(x.nombre).trim()))];
+  const cb=el("section","notes");
+  cb.append(el("h3","subhead",`Colaboradores · ${colabs.length}`));
+  cb.append(el("p",colabs.length?"":"empty",colabs.length?colabs.join(" · "):"Todavía nadie tildó “puedo figurar” con su nombre."));
+  d.append(cb);
+  if(!readOnly)d.append(devForm());
+  d.append(el("h3","subhead",`Mensajes · ${devs.length}`));
+  const ord=devs.slice().sort((a,b)=>{
+    const ea=DEV_ESTADOS.indexOf(a.estado),eb=DEV_ESTADOS.indexOf(b.estado);
+    if(ea!==eb)return (ea<0?99:ea)-(eb<0?99:eb);
+    return String(b.creado||"").localeCompare(String(a.creado||""));
+  });
+  if(!ord.length)d.append(el("p","empty","Todavía no llegó ninguna devolución."));
+  const box=el("div","temas");
+  for(const x of ord)box.append(devCard(x));
+  d.append(box);
+  return d;
+}
+
+function viewBiblia(){
+  const frag=document.createDocumentFragment();
+  for(const T of CANON){
+    const sec=el("section","testament "+T.cls);
+    const ids=T.grupos.flatMap(g=>g.l.map(b=>b[0]));
+    const con=ids.filter(id=>deLibro(id).length+notasDe("libro-"+id).length).length;
+    const h=el("h2",null,T.t);h.append(el("small",null,`${con} de ${ids.length} con material`));
+    sec.append(h);
+    for(const g of T.grupos){
+      const gr=el("div","group");gr.append(el("h3",null,g.n));
+      const grid=el("div","grid");
+      for(const [id,ab,nm] of g.l){
+        const n=deLibro(id).length+notasDe("libro-"+id).length;
+        let t;
+        if(n){t=el("a","tile on");t.href="#libro-"+id;t.append(el("span","ab",ab),el("span","nm",nm),el("span","ct",String(n)));t.setAttribute("aria-label",`${nm}: ${plural(n,"entrada","entradas")}`);}
+        else{t=el("a","tile off");t.href="#libro-"+id;t.append(el("span","ab",ab),el("span","nm",nm));t.setAttribute("aria-label",`${nm}: sin material, abrir para anotar`);}
+        grid.append(t);
+      }
+      gr.append(grid);sec.append(gr);
+    }
+    frag.append(sec);
+  }
+  if(deTema("traducciones").length){
+    const w=el("div","temas");const a=el("a","tema");a.href="#tema-traducciones";
+    const im=document.createElement("img");const imOk=IMGS.includes("img/v-traducciones-reina.jpg");if(imOk)im.src="img/v-traducciones-reina.jpg";im.alt="";im.loading="lazy";im.style.cssText="width:100%;max-width:320px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px";
+    if(imOk)a.append(im);a.append(el("span","tn","¿Qué Biblia leo?"),el("span","td","¿Cuál es la mejor Biblia? Un video de 2 minutos."));
+    w.append(a);frag.append(w);
+  }
+  return frag;
+}
+
+function viewLibro(id){
+  const b=LIBRO[id];const list=deLibro(id);
+  const d=el("section","detail");
+  const back=el("a","back","← Biblia");back.href="#biblia";
+  const head=el("div","dhead");
+  const row=el("div","row");row.append(el("span","sig",b.ab),el("h2",null,b.nm));
+  head.append(row);if(!pub)head.append(el("p",null,`${b.test} · ${b.grupo} · ${plural(list.length,"pieza","piezas")}`));
+  d.append(back,head);
+  d.append(bloques(list,pub?`Todavía no hay material sobre ${b.nm}.`:`Todavía no escribiste sobre ${b.nm}.`));
+  if(!list.length){const ac=el("div","acts");const lb=el("a","btn",`Leé ${b.nm} en la Biblia`);lb.href="https://heartofworship.com/study";lb.target="_blank";lb.rel="noopener";ac.append(lb);d.append(ac);}
+  if(!pub)d.append(starter(`Quiero estudiar ${b.nm} con el mismo método que usé con Ester: una guía histórico-crítica antes de leer, micro-bloques y, al final, un volumen de la serie.`));
+  if(!pub||notasDe("libro-"+id).length)d.append(notesBlock("libro-"+id,b.nm));
+  if(!pub&&!readOnly)d.append(refForm("libro-"+id));
+  
+  return d;
+}
+
+function viewTemario(){
+  const d=el("section","detail");
+  const hd=el("div","dhead");hd.append(el("h2",null,"Iglesia"),el("p",null,"Las preguntas incómodas."));d.append(hd);
+  const ra=el("div","acts");const rt=el("a","btn ghost","Antes de preguntar: conocé las reglas");rt.href="#leer-reglas";ra.append(rt);d.append(ra);
+  const box=el("div","temas");
+  const ts=temas.slice().sort((a,b)=>String(a.nombre||a.id).localeCompare(String(b.nombre||b.id),"es"));
+  const q=el("input","buscar");q.type="search";q.placeholder="Buscar un tema";q.setAttribute("aria-label","Buscar un tema");
+  q.addEventListener("input",()=>{const k=norm(q.value.trim());for(const x of box.querySelectorAll(".tema"))x.hidden=!!k&&!(x.dataset.k||"").includes(k);});
+  d.append(q);
+  if(!ts.length)box.append(el("p","empty","Todavía no hay temas. Pedile a Claude que sume uno."));
+  for(const t of ts){
+    const n=deTema(t.id).length;
+    if(pub&&(!n||TEMAS_OCULTOS.includes(t.id)))continue;
+    const a=el("a","tema");a.href="#tema-"+t.id;
+    a.append(el("span","tn",t.nombre||t.id));
+    if(t.descripcion)a.append(el("span","td",t.descripcion));
+    const c=el("span","tc",plural(n,"pieza","piezas"));
+    if(t.estado==="Pendiente")c.append(el("span","pill pend","Pendiente"));
+    if(!pub)a.append(c);
+    a.dataset.k=norm((t.nombre||"")+" "+(t.descripcion||"")+" "+deTema(t.id).map(r=>r.titulo||"").join(" "));
+    box.append(a);
+  }
+  d.append(box);
+  if(!pub&&!readOnly){d.append(temaForm());d.append(refForm("libre-sinubicar","Agregar referencia externa sin ubicar"));}
+  const su=sinUbicar();
+  if(su.length&&!pub){d.append(el("h3","subhead","Sin ubicar · ni libro ni tema"),cardList(su));}
+  return d;
+}
+
+function viewTema(id){
+  const t=temas.find(x=>x.id===id);
+  const d=el("section","detail");
+  const back=el("a","back","← Iglesia");back.href="#iglesia";
+  d.append(back);
+  if(!t||(pub&&TEMAS_OCULTOS.includes(id))){d.append(el("p","empty","Ese tema no existe."));return d;}
+  const list=deTema(id);
+  const head=el("div","dhead");
+  const row=el("div","row");row.append(el("span","sig","Tema"),el("h2",null,t.nombre||t.id));
+  head.append(row);
+  if(t.descripcion)head.append(el("p",null,t.descripcion));
+  if(!pub&&!readOnly){
+    const lab=el("label","sr","Estado del tema");const s=el("select");s.id="estado-tema";lab.htmlFor=s.id;
+    for(const o of ["Activo","Pendiente"]){const op=el("option",null,o);op.value=o;if(t.estado===o)op.selected=true;s.append(op);}
+    s.addEventListener("change",async()=>{
+      s.disabled=true;
+      try{await db.doc("temas/"+id).update({estado:s.value});toast("Guardado");}
+      catch(_){toast("No se pudo guardar. Probá de nuevo en un rato.");}
+      finally{s.disabled=false;}
+    });
+    head.append(lab,s);
+  }
+  d.append(head);
+  d.append(bloques(list,"Todavía no hay material en este tema."));
+  if(!pub)d.append(starter(`Quiero armar un material sobre ${t.nombre||id}, con el mismo método que usé con Ester.`));
+  if(!pub||notasDe("tema-"+id).length)d.append(notesBlock("tema-"+id,t.nombre||id));
+  if(!pub&&!readOnly)d.append(refForm("tema-"+id));
+  
+  return d;
+}
+
+const QV=[["q/nombre.mp4","De dónde viene el nombre"],["q/reglas.mp4","Las reglas del fútbol"],["q/afa.mp4","La fe como fútbol"],["q/atalaya.mp4","El rol del atalaya"],["q/puertas-1.mp4","La mesa de las dos puertas"],["q/puertas-2.mp4","Puerta: religiosos"],["q/puertas-3.mp4","Puerta dos"]];
+/* Quiénes somos: un solo reproductor; al terminar un video arranca el siguiente */
+function quienesPlayer(){
+  const ol=el("ol","cards");
+  QV.forEach((q,i)=>{
+    const yt=safeUrl(q[2]);
+    const li=el("li",yt?"card":"card apagado");const m=el("div","main");
+    const t=el(yt?"a":"span","title","▶ "+(i+1)+". "+q[1]);
+    if(yt){t.href=yt;t.target="_blank";t.rel="noopener";}
+    m.append(t);li.append(m);ol.append(li);
+  });
+  return ol;
+}
+
+function viewQuienes(){
+  const d=el("section","detail");
+  const back=el("a","back","← Inicio");back.href="#inicio";
+  const head=el("div","dhead");head.append(el("h2",null,"Quiénes somos"),el("p",null,"Qué es MERO, cómo jugamos y qué hacemos."));
+  d.append(back,head);
+  const qs=QUIENES.map(id=>rows.find(r=>r.id===id)).filter(r=>r&&safeUrl(r.video)&&!r.oculto);
+  const extra=deTema(TEMA_PORTADA).filter(r=>!QUIENES.includes(r.id));
+  const vs=qs.concat(sorted(extra).filter(r=>safeUrl(r.video)));
+  const ls=extra.filter(r=>!safeUrl(r.video)&&(!pub||r.url));
+  d.append(el("h3","subhead","Videos"),quienesPlayer());
+  const vx=sorted(extra).filter(r=>safeUrl(r.video));
+  if(vx.length)d.append(videoList(vx));
+  if(ls.length)d.append(el("h3","subhead",pub?"Para leer":"Piezas"),cardList(ls));
+  if(!vs.length&&!ls.length)d.append(el("p","empty","Todavía no hay material de quiénes somos."));
+  const ci=el("div","cierre");
+  const b=el("a","btn","Empezá por una pregunta");b.href="#iglesia";b.style.alignSelf="flex-start";
+  const rq=el("a","btn ghost","Conocé las reglas");rq.href="#leer-reglas";rq.style.alignSelf="flex-start";
+  ci.append(el("h3",null,"Ahora que sabés quiénes somos, preguntá."),b,rq);
+  d.append(ci);
+  return d;
+}
+
+function viewInicio(){
+  const d=el("section","inicio");
+  const hero=el("div","hero");
+  hero.classList.add("big");
+  const mos=el("a","mosaic");mos.href="#quienes";mos.setAttribute("aria-label","Quiénes somos");
+  for(const [l,c] of [["M","m"],["E","e"],["R","r"],["O","o"]])mos.append(el("span",c,l));
+  const txt=el("div","htxt");
+  const cta=el("div","cta");
+  const b1=el("a","btn","Quiénes somos");b1.href="#quienes";
+  cta.append(b1);
+  const eb=el("a","eyebrow","Qué es MERO →");eb.href="#quienes";
+  const h2=el("h2");const hl=el("a",null,"Hablemos de Jesús. Como adultos.");hl.href="#quienes";h2.append(hl);
+  txt.append(eb,h2,el("p",null,"Sin sermón. Sin tener que creer nada para entrar."),cta);
+  hero.append(mos,txt);
+  d.append(hero);
+  d.append(el("h3","subhead","MERO va directo a dos cosas"));
+  const pts=el("div","pts");
+  for(const [t,p,c] of [["Leé la Biblia","Te vamos dando material para que la leas vos.","c1"],["Andá a la iglesia","Y material para distinguir qué está bien y qué no ahí adentro.",""]]){const x=el("div","pt "+c);x.append(el("h3",null,t),el("p",null,p));pts.append(x);}
+  d.append(pts);
+  d.append(el("p","origen","Seas del equipo que seas, eso es el fútbol."));
+  const strip=el("div","strip");
+  for(const [t,c] of [["Preguntá lo que quieras","c1"],["Cada uno con su camiseta","c2"],["No te pedimos nada","c3"]])strip.append(el("span","chip "+c,t));
+  d.append(strip);
+  const mail=el("div","cierre");
+  const ma=el("a","btn","Escribinos");ma.href="mailto:acaelqueseenojapierde@gmail.com";ma.target="_blank";ma.rel="noopener";ma.style.alignSelf="flex-start";
+  mail.append(el("h3",null,"¿Tenés una pregunta? Escribinos."),el("p",null,"acaelqueseenojapierde@gmail.com · Tu mail lo usamos solo para responderte."),ma);
+  const qs=QUIENES.map(id=>rows.find(r=>r.id===id)).filter(r=>r&&safeUrl(r.video)&&!r.oculto);
+  d.append(el("h3","subhead","Quiénes somos"),quienesPlayer());
+  const pq=el("div","acts");const bp=el("a","btn","Ahora sí: empezá por una pregunta");bp.href="#iglesia";pq.append(bp);d.append(pq);
+  const secs=el("div","secs");
+  const sec=(href,t,p,c,glyph,ext)=>{const a=el("a","sec "+c);a.href=href;if(ext){a.target="_blank";a.rel="noopener";}const im=el("div","img");im.dataset.slot=c;im.append(el("span","glyph",glyph));const IMG={s1:"img/temario.jpg",s2:"img/biblia.jpg",s3:"img/juegos.jpg"}[c];if(IMG){im.style.backgroundImage=`url(${IMG})`;im.classList.add("has-photo");}a.append(im,el("span","st",t),el("span","sd",p));secs.append(a);};
+  sec("#biblia","Biblia","66 libros. Elegí uno.","s2","66");
+  sec("#iglesia","Iglesia","Las preguntas incómodas.","s1","¿?");
+  sec("#juegos","Juegos","¿Sabés de Biblia? Probalo jugando.","s3","A·Z");
+  d.append(secs);
+  const club=el("div","cierre");
+  club.append(el("h3",null,"Que te guste el fútbol y no ser de ningún club tiene sabor a poco."),el("p",null,"No te pedimos nada. Pero tenemos una postura sobre qué te conviene, y viene del amor: a nosotros nos ayudó, seamos del club que seamos."),el("p",null,"Para entrar acá no hace falta estar bautizado ni ser de ningún club. Pero te vamos a empujar a que elijas uno: nosotros te contamos cómo debería ser una iglesia, y el que va sos vos. Tu penal lo pateás vos."),el("p",null,"De cuál hacerte lo elegís vos. Va a estar lleno de gente con problemas: es así en todos. Y si tu club hace las cosas mal, se pide el pase. El fútbol no se deja."));
+  const rg=el("a","btn","Conocé las reglas");rg.href="#leer-reglas";rg.style.alignSelf="flex-start";rg.style.marginTop="6px";club.append(rg);
+  d.append(club);
+  const ci=el("div","cierre");
+  ci.append(el("h3",null,"Si salís de acá con ganas de leer la Biblia, ganamos."),el("p",null,"Después, andá a la iglesia."));
+  d.append(ci);
+  const esc=el("div","cierre");
+  const mb=el("a","btn","Escribinos");mb.href="mailto:acaelqueseenojapierde@gmail.com";mb.target="_blank";mb.rel="noopener";mb.style.alignSelf="flex-start";
+  esc.append(el("h3",null,"¿Querés decirnos algo?"),el("p",null,"Queja, crítica, pregunta o un “esto me sirvió”: te contestamos por mail, persona a persona."),mb,el("p","hint","acaelqueseenojapierde@gmail.com · No pongas datos sensibles (salud, documentos, cuentas). Tu mail se usa solo para responderte."));
+  d.append(esc);
+  const ay=el("div","cierre");
+  const ab=el("button","btn","¿Cómo puedo ayudar a MERO?");ab.type="button";ab.style.alignSelf="flex-start";ab.setAttribute("aria-expanded","false");
+  const ao=el("div","acts");ao.hidden=true;
+  for(const [t,f] of [["Para líderes","folder-lideres"],["Para miembros","folder-miembros"]]){const a=el("a","btn ghost",t);a.href="ayuda/"+f+".png";a.target="_blank";a.rel="noopener";a.addEventListener("click",ev=>bajarFolder(ev,f));ao.append(a);}
+  ab.addEventListener("click",()=>{ao.hidden=!ao.hidden;ab.setAttribute("aria-expanded",String(!ao.hidden));});
+  ay.append(ab,ao);d.append(ay);
+  d.append(el("p","origen","El nombre viene de Mero cristianismo, de C. S. Lewis."));
+  return d;
+}
+
+function render0(){
+  const r=route();
+  const allIds=Object.keys(LIBRO);
+  const conLibro=allIds.filter(id=>deLibro(id).length+notasDe("libro-"+id).length).length;
+  const vis=rows.filter(visible);
+  $("#n-biblia").textContent=gotPiezas&&!pub?`${conLibro}/66`:"";
+  $("#n-temario").textContent=gotPiezas&&!pub?String(temas.length):"";
+  
+  $("#totals").textContent=gotPiezas?`${plural(vis.length,"pieza","piezas")}${pub?" públicas":""} · ${conLibro} de 66 libros · ${plural(temas.length,"tema","temas")}`:"";
+  const onTemario=r.v==="temario"||r.v==="tema";
+  const onDev=r.v==="devoluciones"&&!pub;
+  const onInicio=r.v==="inicio"||r.v==="quienes";
+  const onJuegos=r.v==="juegos";
+  for(const [sel,on] of [["#tab-inicio",onInicio],["#tab-biblia",!onInicio&&!onTemario&&!onDev&&!onJuegos],["#tab-juegos",onJuegos],["#tab-temario",onTemario]]){const t=$(sel);t.removeAttribute("aria-current");if(on)t.setAttribute("aria-current","page");}
+  
+  $("#lede").hidden=onInicio||pub;$("#totals").hidden=onInicio||pub;$("#pie").hidden=onInicio||pub;for(const x of document.querySelectorAll("#tools .priv"))x.hidden=pub;
+  const view=$("#view");view.replaceChildren();
+  if(r.v==="inicio"){$("#status").hidden=true;view.append(viewInicio());return;}
+  if(!gotPiezas){$("#status").hidden=false;return;}
+  $("#status").hidden=true;
+  if(r.v==="libro")view.append(viewLibro(r.id));
+  else if(r.v==="tema")view.append(viewTema(r.id));
+  else if(r.v==="temario")view.append(viewTemario());
+  else if(r.v==="devoluciones"&&!pub)view.append(viewDev());
+  else if(r.v==="leer")view.append(viewLeer(r.id));
+  else if(r.v==="juegos")view.append(viewJuegos());
+  else if(r.v==="quienes")view.append(viewQuienes());
+  else view.append(viewBiblia());
+}
+
+const TEXTOS_ON=[];
+function conectado(h){
+  if(h.startsWith("#leer-"))return TEXTOS_ON.includes(h.slice(6));
+  if(h.startsWith("#")||h.startsWith("juegos/")||h.startsWith("mailto:")||h===BIBLIA_URL)return true;
+  return /^https:\/\/(www\.youtube\.com|youtu\.be)\//.test(h)||REFS_ON.includes(h);
+}
+function apagar(){
+  for(const a of document.querySelectorAll("a[href]")){
+    if(conectado(a.getAttribute("href")||""))continue;
+    a.removeAttribute("href");a.removeAttribute("target");a.classList.add("apagado");a.setAttribute("aria-disabled","true");
+  }
+}
+function render(){render0();apagar();}
+
+render();
+
+(async()=>{
+  const status=$("#status");
+  db=null; /* MERO público: sin base de datos. La base y la edición viven en MERO — Taller. */
+  if(!db){readOnly=true;pub=true;$("#pub").hidden=true;$("#pub").setAttribute("aria-pressed","false");status.hidden=true;render();return;}
+  let confirmed=false;
+  const timer=setTimeout(()=>{if(!confirmed){status.hidden=false;status.textContent=gotPiezas?"Puede que el índice no esté al día: la base no responde todavía.":"Todavía no llegan las fichas. Si sigue así, revisá tu conexión.";}},10000);
+  const fail=()=>{clearTimeout(timer);status.hidden=false;status.textContent="No se pudo leer el índice. Recargá la página más tarde.";};
+  db.collection("piezas").onSnapshot(snap=>{
+    rows=snap.docs.map(d=>Object.assign({id:d.id},d.data()));
+    gotPiezas=true;
+    if(!snap.metadata.fromCache){confirmed=true;clearTimeout(timer);}
+    render();
+  },fail);
+  db.collection("temas").onSnapshot(snap=>{
+    temas=snap.docs.map(d=>Object.assign({id:d.id},d.data()));
+    render();
+  },()=>{});
+  db.collection("devoluciones").onSnapshot(snap=>{
+    devs=snap.docs.map(d=>Object.assign({id:d.id},d.data()));
+    render();
+  },()=>{});
+  db.collection("notas").onSnapshot(snap=>{
+    notas=snap.docs.map(d=>Object.assign({id:d.id},d.data()));
+    render();
+  },()=>{});
+})();
+</script>
+</body></html>
