@@ -239,6 +239,7 @@ footer .lema{font:400 13px/18px var(--font-display);color:var(--ink);letter-spac
 .qplay ol button[aria-current="true"]{border-color:var(--m-naranja);border-left:6px solid var(--m-naranja);font-weight:600}
 /* Web: lo que todavia no esta conectado se ve, pero apagado */
 .apagado{opacity:.45;filter:grayscale(1);cursor:default;pointer-events:none}
+.yt{display:block;width:100%;aspect-ratio:16/9;border:0;background:#121418}
 </style>
 </head><body>
 <div class="wrap">
@@ -344,7 +345,7 @@ P("hernan-v2",{tipo:"Adaptación narrativa",titulo:"A lo Hernán",nivel:1,sigue:
 P("jesus-guia",{tipo:"Guía de estudio",titulo:"Jesús en cuatro columnas — Guía de estudio",etiqueta:"Borrador",libros:["mt","mc","lc","jn"],url:A+"1JMX36865gGDq1P4jzGGxi",actualizado:"2026-10-13"}),
 P("job-volumen",{tipo:"Volumen de la serie",titulo:"El hombre que le hizo juicio a Dios",libros:["jb"],url:A+"Fih2dkhUpBAZ4czoF5JsLB",video:A+"Gp3cUJwbxE8wiEhnMrLx8s",videoDur:"4:22",actualizado:"2026-11-24"}),
 P("historia-cinco-protestantismos",{tipo:"Guion de video",titulo:"Cinco protestantismos",mini:"img/v-historia-cinco-protestantismos.jpg",temas:["historia-iglesia"],video:A+"FzHW2mEvdiuXxvdowWgKtU",videoDur:"16 min · y por partes",actualizado:"2026-11-24"}),
-P("juegos-app",{tipo:"Juegos",titulo:"Juegos bíblicos",mini:"img/v-juegos-app.jpg",temas:["mero"],url:A+"A9Ce7EDgAMVgzJb6Mch8aE",video:A+"JMEkH2d39Pt1zKDxZEyaFT",videoDur:"1:48",actualizado:"2026-11-17"}),
+P("juegos-app",{tipo:"Juegos",titulo:"Juegos bíblicos",mini:"img/v-juegos-app.jpg",temas:["mero"],url:A+"A9Ce7EDgAMVgzJb6Mch8aE",video:"https://youtu.be/F4G72lASsIY",videoDur:"1:48",actualizado:"2026-11-17"}),
 P("linea-tiempo-iglesia",{tipo:"Texto breve",titulo:"Línea de tiempo de la Iglesia",intro:"Cada episodio de Church Story en su lugar del tiempo, con las ramas de la Iglesia corriendo una al lado de la otra.",temas:["historia-iglesia"],url:A+"8kVi45A4xMqZyP9BdajLpm",actualizado:"2026-11-19"}),
 P("mero-dos-puertas",{tipo:"Texto breve",titulo:"MERO — La mesa de las dos puertas",mini:"img/v-mero-dos-puertas.jpg",tapa:"img/t-mero-dos-puertas.jpg",temas:["mero"],url:A+"1inVjdgrtXnJtDQvNV9j8X",video:A+"BS2BFUL4tRNL4m8Cf1G3n1",videoDur:"3 × ~1 min",actualizado:"2026-11-17"}),
 P("mero-nombre",{tipo:"Guion de video",titulo:"MERO — De dónde viene el nombre",mini:"img/v-mero-nombre.jpg",temas:["mero"],video:A+"Ffe664By8cc4y1xTQDngb7",videoDur:"1:03",actualizado:"2026-11-17"}),
@@ -381,7 +382,8 @@ const arr=v=>Array.isArray(v)?v:[];
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 function fmtDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?`${+m[3]} ${MESES[+m[2]-1]} ${m[1]}`:"";}
 function safeUrl(u){return typeof u==="string"&&/^https:\/\/(claude\.ai|www\.youtube\.com|youtu\.be)\//.test(u)?u:null;}
-const REFS_ON=[];function safeExt(u){return typeof u==="string"&&/^https:\/\/[^\s]+$/.test(u)&&REFS_ON.includes(u)?u:null;}
+const REFS_ON=[];function ytId(u){const m=/^https:\/\/(?:youtu\.be\/|www\.youtube\.com\/watch\?v=)([\w-]{6,})/.exec(typeof u==="string"?u:"");return m?m[1]:null;}function ytFrame(id,titulo){const f=el("iframe","yt");f.src="https://www.youtube-nocookie.com/embed/"+id;f.title=titulo||"Video";f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;f.loading="lazy";f.referrerPolicy="strict-origin-when-cross-origin";return f;}
+function safeExt(u){return typeof u==="string"&&/^https:\/\/[^\s]+$/.test(u)&&REFS_ON.includes(u)?u:null;}
 const JUEGOS_URL="juegos/";
 const BIBLIA_URL="https://heartofworship.com/study";
 const QUIENES=["mero-nombre","mero-reglas-futbol","ecu-afa","mero-rol-atalaya","mero-dos-puertas"];
@@ -543,7 +545,7 @@ function videoList(vs,soloVideo){
     box.append(t);
     if(r.videoDur)box.append(el("div","meta",r.videoDur));
     const acts=el("div","acts");
-    if(imgPath(r.mini)){const pv=mini(r.mini,"▶ Ver el video");pv.href=safeUrl(r.video);pv.target="_blank";pv.rel="noopener";acts.append(pv);}
+    const yid=ytId(r.video);if(yid)box.append(ytFrame(yid,r.titulo));else if(imgPath(r.mini)){const pv=mini(r.mini,"▶ Ver el video");pv.href=safeUrl(r.video);pv.target="_blank";pv.rel="noopener";acts.append(pv);}
     const nx=vs[i+1];
     if(nx){const n=mini(nx.mini,"Siguiente video →");n.href=safeUrl(nx.video);n.target="_blank";n.rel="noopener";acts.append(n);}
     const u=soloVideo||(pub&&r.visibilidad!=="Pública")?null:safeUrl(r.url);
