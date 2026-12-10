@@ -339,6 +339,7 @@ P("corintios1-lectura",{tipo:"Texto breve",titulo:"1 Corintios: lo que se lee en
 P("filipenses-lectura",{local:"filipenses",tipo:"Texto breve",titulo:"Filipenses: la carta más alegre la escribió un preso",mini:"img/v-filipenses-lectura.jpg",nivel:1,sigue:"pablo-guia",leer:"Leer la lectura",libros:["flp"],url:A+"KhKMpLabhWtDJ4LZfXmtZz",video:A+"PVa6ixCXqx1pAduc2xF8J2",videoDur:"5 min · y por partes",actualizado:"2026-11-26"}),
 P("traducciones-reina",{tipo:"Guion de video",titulo:"¿Cuál es la mejor Biblia?",mini:"img/v-traducciones-reina.jpg",temas:["traducciones"],video:A+"GannyNyR9g8wWRvvcWGqkY",videoDur:"2:19 · y por partes",actualizado:"2026-11-26"}),
 P("discusiones-cena",{local:"discusiones",tipo:"Texto breve",titulo:"La cena era gratis",mini:"img/v-discusiones-cena.jpg",leer:"Leer la lectura",temas:["discusiones"],url:A+"4rZNgi393sTs6fx79VKL6n#leer-discusiones",video:A+"TPrSLteM24PVAMdy61gLmu",videoDur:"12 min · y por partes",actualizado:"2026-12-03"}),
+P("iglesia-la-cuadra",{tipo:"Texto breve",titulo:"La cuadra: ¿por qué cantan?",tapa:"img/t-la-cuadra.jpg",temas:["que-es-la-iglesia"],url:"https://mero2027.github.io/la-cuadra.pdf",video:"https://youtu.be/WofwpxO0pJE",videoDur:"3:16",actualizado:"2026-12-10"}),
 P("lastimo-jesus",{tipo:"Guion de video",titulo:"Lo que te lastimó no era Jesús",mini:"img/v-lastimo-jesus.jpg",libros:["jn"],temas:["heridas"],video:A+"VYf2vJR4TPRUoP6TYFxj8p",videoDur:"4 min · y por partes",actualizado:"2026-12-02"}),
 P("profetas-lectura",{tipo:"Texto breve",titulo:"No adivina. Avisa. Los profetas, uno por uno",mini:"img/v-profetas-lectura.jpg",nivel:1,leer:"Leer la lectura",libros:["is","jr","lm","ez","dn","os","jl","am","abd","jon","mi","na","ha","sof","ag","za","ml"],url:A+"1FtcM3kwgdr6ZqFWDTrrFw",video:A+"QnqKN9aoFdtxAeBtpoqUtf",videoDur:"10 min · y por partes",actualizado:"2026-11-26"}),
 P("hernan-v2",{tipo:"Adaptación narrativa",titulo:"A lo Hernán",nivel:1,sigue:"ester-volumen",libros:["est"],url:A+"CtwsLTy8oyTg8cor9pMqdL",video:A+"R8d3HUTDbBunsbjhnba7vY",videoDur:"1:55",actualizado:"2026-11-01"}),
@@ -372,6 +373,7 @@ P("ref-church-story",{tipo:"Referencia externa",titulo:"Church Story",autor:"Lo 
 {id:"traducciones",nombre:"Traducciones de la Biblia",descripcion:"¿Cuál es la mejor Biblia?",estado:"Activo",orden:10},
 {id:"heridas",nombre:"Cuando la iglesia lastima",descripcion:"¿Y si lo que me lastimó no era Jesús?",estado:"Activo",orden:11},
 {id:"discusiones",nombre:"Reflexión sobre discusiones entre iglesias",descripcion:"¿Por qué discuten las iglesias?",estado:"Activo",orden:12},
+{id:"que-es-la-iglesia",nombre:"Qué es la iglesia",descripcion:"¿Por qué cantan?",estado:"Activo",orden:13},
 {id:"mero",nombre:"MERO",descripcion:"",estado:"Activo",orden:4},
 {id:"miscelanea",nombre:"Miscelánea",descripcion:"",estado:"Activo",orden:6}
 ]};
@@ -381,7 +383,8 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const arr=v=>Array.isArray(v)?v:[];
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 function fmtDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?`${+m[3]} ${MESES[+m[2]-1]} ${m[1]}`:"";}
-function safeUrl(u){return typeof u==="string"&&/^https:\/\/(claude\.ai|www\.youtube\.com|youtu\.be)\//.test(u)?u:null;}
+const esPdf=u=>typeof u==="string"&&/^https:\/\/mero2027\.github\.io\/[\w\-\/]+\.pdf$/.test(u);
+function safeUrl(u){return typeof u==="string"&&(/^https:\/\/(claude\.ai|www\.youtube\.com|youtu\.be)\//.test(u)||esPdf(u))?u:null;}
 const REFS_ON=[];function ytId(u){const m=/^https:\/\/(?:youtu\.be\/|www\.youtube\.com\/watch\?v=)([\w-]{6,})/.exec(typeof u==="string"?u:"");return m?m[1]:null;}function ytFrame(id,titulo){const f=el("iframe","yt");f.src="https://www.youtube-nocookie.com/embed/"+id;f.title=titulo||"Video";f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;f.loading="lazy";f.referrerPolicy="strict-origin-when-cross-origin";return f;}
 function safeExt(u){return typeof u==="string"&&/^https:\/\/[^\s]+$/.test(u)&&REFS_ON.includes(u)?u:null;}
 const JUEGOS_URL="juegos/";
@@ -535,8 +538,8 @@ function sorted(list){
 }
 function cardList(list){const ul=el("ul","cards");for(const r of sorted(list))ul.append(card(r));return ul;}
 
-const IMGS=["img/biblia.jpg", "img/juegos.jpg", "img/temario.jpg"];function imgPath(p){return typeof p==="string"&&/^img\/[\w-]+\.jpg$/.test(p)&&IMGS.includes(p)?p:null;}
-function mini(p,label){const a=el("a","btn ghost");const s=imgPath(p);if(s){a.className="mini";const i=el("img");i.src=s;i.alt="";i.loading="lazy";a.append(i);}a.append(el("span",null,label));return a;}
+const IMGS=["img/biblia.jpg", "img/juegos.jpg", "img/temario.jpg", "img/t-la-cuadra.jpg"];function imgPath(p){return typeof p==="string"&&/^img\/[\w-]+\.jpg$/.test(p)&&IMGS.includes(p)?p:null;}
+function mini(p,label){const a=el("a","btn ghost");const s=imgPath(p);if(s){a.className="mini";const i=el("img");i.src=s;i.alt="";i.loading="lazy";i.onerror=()=>i.remove();a.append(i);}a.append(el("span",null,label));return a;}
 function videoList(vs,soloVideo){
   const ol=el("ol","cards");
   vs.forEach((r,i)=>{
@@ -1061,7 +1064,7 @@ const TEXTOS_ON=[];
 function conectado(h){
   if(h.startsWith("#leer-"))return TEXTOS_ON.includes(h.slice(6));
   if(h.startsWith("#")||h.startsWith("juegos/")||h.startsWith("mailto:")||h===BIBLIA_URL)return true;
-  return /^https:\/\/(www\.youtube\.com|youtu\.be)\//.test(h)||REFS_ON.includes(h);
+  return /^https:\/\/(www\.youtube\.com|youtu\.be)\//.test(h)||esPdf(h)||REFS_ON.includes(h);
 }
 function apagar(){
   for(const a of document.querySelectorAll("a[href]")){
