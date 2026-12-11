@@ -348,10 +348,10 @@ P("job-volumen",{tipo:"Volumen de la serie",titulo:"El hombre que le hizo juicio
 P("historia-cinco-protestantismos",{tipo:"Guion de video",titulo:"Cinco protestantismos",mini:"img/v-historia-cinco-protestantismos.jpg",temas:["historia-iglesia"],video:A+"FzHW2mEvdiuXxvdowWgKtU",videoDur:"16 min · y por partes",actualizado:"2026-11-24"}),
 P("juegos-app",{tipo:"Juegos",titulo:"Juegos bíblicos",mini:"img/v-juegos-app.jpg",temas:["mero"],url:A+"A9Ce7EDgAMVgzJb6Mch8aE",video:"https://youtu.be/F4G72lASsIY",videoDur:"1:48",actualizado:"2026-11-17"}),
 P("linea-tiempo-iglesia",{tipo:"Texto breve",titulo:"Línea de tiempo de la Iglesia",intro:"Cada episodio de Church Story en su lugar del tiempo, con las ramas de la Iglesia corriendo una al lado de la otra.",temas:["historia-iglesia"],url:A+"8kVi45A4xMqZyP9BdajLpm",actualizado:"2026-11-19"}),
-P("mero-dos-puertas",{tipo:"Texto breve",titulo:"MERO — La mesa de las dos puertas",mini:"img/v-mero-dos-puertas.jpg",tapa:"img/t-mero-dos-puertas.jpg",temas:["mero"],url:A+"1inVjdgrtXnJtDQvNV9j8X",video:A+"BS2BFUL4tRNL4m8Cf1G3n1",videoDur:"3 × ~1 min",actualizado:"2026-11-17"}),
+P("mero-dos-puertas",{tipo:"Texto breve",titulo:"MERO — La mesa de las dos puertas",mini:"img/v-mero-dos-puertas.jpg",tapa:"img/t-mero-dos-puertas.jpg",temas:["dos-puertas"],url:A+"1inVjdgrtXnJtDQvNV9j8X",video:A+"BS2BFUL4tRNL4m8Cf1G3n1",videoDur:"3 × ~1 min",actualizado:"2026-11-17"}),
 P("mero-nombre",{tipo:"Guion de video",titulo:"MERO — De dónde viene el nombre",mini:"img/v-mero-nombre.jpg",temas:["mero"],video:A+"Ffe664By8cc4y1xTQDngb7",videoDur:"1:03",actualizado:"2026-11-17"}),
 P("mero-reglas-futbol",{local:"reglas",tipo:"Guion de video",titulo:"MERO — Las reglas del fútbol",leer:"Leer las reglas, con fuentes",mini:"img/v-mero-reglas-futbol.jpg",tapa:"img/t-mero-reglas-futbol.jpg",temas:["mero"],url:A+"5Zk7x9Bh6AG2DeWn3cHyzq",video:A+"X3ofuqd3ZkJTVPF63RPCe4",videoDur:"5 × ~20 s",actualizado:"2026-11-19"}),
-P("mero-rol-atalaya",{tipo:"Protocolo del grupo",titulo:"El rol de Atalaya",visibilidad:"Interna",mini:"img/v-mero-rol-atalaya.jpg",temas:["mero"],video:A+"SJCd7EWC9seLeb6tcTHHJ1",videoDur:"1:28",actualizado:"2026-11-17"}),
+P("mero-rol-atalaya",{tipo:"Protocolo del grupo",titulo:"El rol de Atalaya",mini:"img/v-mero-rol-atalaya.jpg",libros:["ez"],temas:["atalaya"],video:A+"SJCd7EWC9seLeb6tcTHHJ1",videoDur:"1:28",actualizado:"2026-11-17"}),
 P("nehemias-guia",{tipo:"Guía de estudio",titulo:"Nehemías — guía histórico-crítica antes de leer",etiqueta:"Borrador",libros:["esd","ne"],url:A+"9CYZChuRL4g6DmoArVkFdK",actualizado:"2026-11-07"}),
 P("otros-rapto",{tipo:"Texto breve",titulo:"Resumen de la charla: del rapto a la vida concreta",temas:["ecumenismo"],url:A+"TfWDPGbMYRqD8X2DG3UMth",actualizado:"2026-10-09"}),
 P("otros-spiderman",{tipo:"Texto breve",titulo:"Los dos Spider-Man: espejos para bajar el tono",temas:["ecumenismo"],url:A+"DeGA567FwLQvkVSDQSRuMU",actualizado:"2026-10-08"}),
@@ -375,6 +375,8 @@ P("ref-church-story",{tipo:"Referencia externa",titulo:"Church Story",autor:"Lo 
 {id:"discusiones",nombre:"Reflexión sobre discusiones entre iglesias",descripcion:"¿Por qué discuten las iglesias?",estado:"Activo",orden:12},
 {id:"que-es-la-iglesia",nombre:"Qué es la iglesia",descripcion:"¿Por qué cantan?",estado:"Activo",orden:13},
 {id:"mero",nombre:"MERO",descripcion:"",estado:"Activo",orden:4},
+{id:"atalaya",nombre:"El rol del atalaya",descripcion:"",estado:"Activo",orden:13},
+{id:"dos-puertas",nombre:"La mesa de las dos puertas",descripcion:"",estado:"Activo",orden:14},
 {id:"miscelanea",nombre:"Miscelánea",descripcion:"",estado:"Activo",orden:6}
 ]};
 let rows=SNAP.piezas.slice(), temas=SNAP.temas.slice(), notas=[], devs=[], draft={}, gotPiezas=true, readOnly=false, pub=true, db=null;
@@ -389,7 +391,7 @@ const REFS_ON=[];function ytId(u){const m=/^https:\/\/(?:youtu\.be\/|www\.youtub
 function safeExt(u){return typeof u==="string"&&/^https:\/\/[^\s]+$/.test(u)&&REFS_ON.includes(u)?u:null;}
 const JUEGOS_URL="juegos/";
 const BIBLIA_URL="https://heartofworship.com/study";
-const QUIENES=["mero-nombre","mero-reglas-futbol","ecu-afa","mero-rol-atalaya","mero-dos-puertas"];
+const QUIENES=["mero-nombre","mero-reglas-futbol","ecu-afa"];
 const TEMA_PORTADA="mero";
 /* Modo visitante (pub): no ve lo interno, ni guiones sin video, tapas, taller o versiones anteriores */
 const esInterna=r=>r.visibilidad==="Interna"||r.vigente===false||r.tipo==="Portada"||r.tipo==="Taller"||(r.tipo==="Guion de video"&&!safeUrl(r.video));
@@ -938,7 +940,7 @@ function viewTema(id){
   return d;
 }
 
-const QV=[["q/que-es.mp4","Qué es MERO","https://youtu.be/vGdEROWsnIY"],["q/nombre.mp4","De dónde viene el nombre"],["q/reglas.mp4","Las reglas del fútbol"],["q/afa.mp4","La fe como fútbol"],["q/atalaya.mp4","El rol del atalaya"],["q/puertas-1.mp4","La mesa de las dos puertas"],["q/puertas-2.mp4","Puerta: religiosos"],["q/puertas-3.mp4","Puerta dos"]];
+const QV=[["q/que-es.mp4","Qué es MERO","https://youtu.be/vGdEROWsnIY"],["q/nombre.mp4","De dónde viene el nombre"],["q/reglas.mp4","Las reglas del fútbol"],["q/afa.mp4","La fe como fútbol"]];
 /* Quiénes somos: un solo reproductor; al terminar un video arranca el siguiente */
 function quienesPlayer(){
   const ol=el("ol","cards");
