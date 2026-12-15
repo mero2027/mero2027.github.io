@@ -1016,7 +1016,7 @@ function viewInicio(){
   d.append(hero);
   d.append(el("h3","subhead","MERO va directo a dos cosas"));
   const pts=el("div","pts");
-  for(const [t,p,c] of [["Leé la Biblia","Te vamos dando material para que la leas vos.","c1"],["Andá a la iglesia","Y material para distinguir qué está bien y qué no ahí adentro.",""]]){const x=el("div","pt "+c);x.append(el("h3",null,t),el("p",null,p));pts.append(x);}
+  for(const [t,p,c] of [["Leé la Biblia","Te vamos dando material para que la leas vos.","c1"],["Encontrá una iglesia","Y material para distinguir qué está bien y qué no ahí adentro.",""]]){const x=el("div","pt "+c);x.append(el("h3",null,t),el("p",null,p));pts.append(x);}
   d.append(pts);
   d.append(el("p","origen","El fútbol es seguir a Jesús. Los clubes son las iglesias."));
   d.append(el("p","origen","Seas del equipo que seas, eso es el fútbol."));
@@ -1040,7 +1040,7 @@ function viewInicio(){
   const rg=el("a","btn","Conocé las reglas");rg.href="#leer-reglas";rg.style.alignSelf="flex-start";rg.style.marginTop="6px";club.append(rg);
   d.append(club);
   const ci=el("div","cierre");
-  ci.append(el("h3",null,"Si salís de acá con ganas de leer la Biblia, ganamos."),el("p",null,"Después, andá a la iglesia."));
+  ci.append(el("h3",null,"Si salís de acá con ganas de leer la Biblia, ganamos."),el("p",null,"Y si después encontrás una iglesia, mejor."));
   d.append(ci);
   const esc=el("div","cierre");
   const mb=el("a","btn","Escribinos");mb.href="mailto:acaelqueseenojapierde@gmail.com";mb.target="_blank";mb.rel="noopener";mb.style.alignSelf="flex-start";
