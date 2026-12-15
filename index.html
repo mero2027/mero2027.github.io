@@ -243,6 +243,7 @@ footer .lema{font:400 13px/18px var(--font-display);color:var(--ink);letter-spac
 /* Web: lo que todavia no esta conectado se ve, pero apagado */
 .apagado{opacity:.45;filter:grayscale(1);cursor:default;pointer-events:none}
 .yt{display:block;width:100%;aspect-ratio:16/9;border:0;background:#121418}
+.qtxt{overflow-wrap:anywhere}.qtxt p{max-width:68ch;margin:0}.qtxt h3{margin:10px 0 0}.qtxt .qlead{font-weight:700;color:var(--ink);font-size:1.12em}
 </style>
 </head><body>
 <div class="wrap">
@@ -356,7 +357,7 @@ P("linea-tiempo-iglesia",{tipo:"Texto breve",titulo:"Línea de tiempo de la Igle
 P("mero-dos-puertas",{tipo:"Texto breve",titulo:"MERO — La mesa de las dos puertas",mini:"img/v-mero-dos-puertas.jpg",tapa:"img/t-mero-dos-puertas.jpg",temas:["dos-puertas"],url:A+"1inVjdgrtXnJtDQvNV9j8X",video:A+"BS2BFUL4tRNL4m8Cf1G3n1",videoDur:"3 × ~1 min",actualizado:"2026-11-17"}),
 P("mero-nombre",{tipo:"Guion de video",titulo:"MERO — De dónde viene el nombre",mini:"img/v-mero-nombre.jpg",temas:["mero"],video:A+"Ffe664By8cc4y1xTQDngb7",videoDur:"1:03",actualizado:"2026-11-17"}),
 P("mero-reglas-futbol",{local:"reglas",tipo:"Guion de video",titulo:"MERO — Las reglas del fútbol",leer:"Leer las reglas, con fuentes",mini:"img/v-mero-reglas-futbol.jpg",tapa:"img/t-mero-reglas-futbol.jpg",temas:["mero"],url:A+"5Zk7x9Bh6AG2DeWn3cHyzq",video:A+"X3ofuqd3ZkJTVPF63RPCe4",videoDur:"5 × ~20 s",actualizado:"2026-11-19"}),
-P("mero-rol-atalaya",{tipo:"Protocolo del grupo",titulo:"El rol de Atalaya",mini:"img/v-mero-rol-atalaya.jpg",libros:["ez"],temas:["atalaya"],video:A+"SJCd7EWC9seLeb6tcTHHJ1",videoDur:"1:28",actualizado:"2026-11-17"}),
+P("mero-rol-atalaya",{oculto:true,tipo:"Protocolo del grupo",titulo:"El rol de Atalaya",mini:"img/v-mero-rol-atalaya.jpg",libros:["ez"],temas:["atalaya"],video:A+"SJCd7EWC9seLeb6tcTHHJ1",videoDur:"1:28",actualizado:"2026-11-17"}),
 P("nehemias-guia",{tipo:"Guía de estudio",titulo:"Nehemías — guía histórico-crítica antes de leer",etiqueta:"Borrador",libros:["esd","ne"],url:A+"9CYZChuRL4g6DmoArVkFdK",actualizado:"2026-11-07"}),
 P("otros-rapto",{tipo:"Texto breve",titulo:"Resumen de la charla: del rapto a la vida concreta",temas:["ecumenismo"],url:A+"TfWDPGbMYRqD8X2DG3UMth",actualizado:"2026-10-09"}),
 P("otros-spiderman",{tipo:"Texto breve",titulo:"Los dos Spider-Man: espejos para bajar el tono",temas:["ecumenismo"],url:A+"DeGA567FwLQvkVSDQSRuMU",actualizado:"2026-10-08"}),
@@ -401,7 +402,7 @@ const TEMA_PORTADA="mero";
 /* Modo visitante (pub): no ve lo interno, ni guiones sin video, tapas, taller o versiones anteriores */
 const esInterna=r=>r.visibilidad==="Interna"||r.vigente===false||r.tipo==="Portada"||r.tipo==="Taller"||(r.tipo==="Guion de video"&&!safeUrl(r.video));
 const visible=r=>!r.oculto&&(!pub||(r.visibilidad==="Pública"&&!esInterna(r)));
-const TEMAS_OCULTOS=["mero","miscelanea"];
+const TEMAS_OCULTOS=["mero","miscelanea","atalaya"];
 const deLibro=id=>rows.filter(r=>arr(r.libros).includes(id)&&visible(r));
 const deTema=id=>rows.filter(r=>arr(r.temas).includes(id)&&visible(r));
 const sinUbicar=()=>rows.filter(r=>!arr(r.libros).length&&!arr(r.temas).length&&visible(r));
@@ -531,7 +532,7 @@ function extras(r,main){
   const nu=nx&&safeUrl(nx.url);
   if(nu){const ac=el("div","acts");const b=el("a","btn ghost","Seguí con: "+(nx.titulo||"")+" →");linkTo(b,nx,nu);ac.append(b);main.append(ac);}
 }
-function avisoBiblia(){const p=el("p","aviso","Mejor que seguir leyendo esto: andá a la fuente. Leé la Biblia, y lo que no entiendas llevalo a tu líder. ");const a=el("a",null,"Ver Biblia →");a.href=bibliaDe();a.target="_blank";a.rel="noopener";p.append(a);return p;}
+function avisoBiblia(){const p=el("p","aviso","Mejor que seguir leyendo esto: andá a la fuente. Leé la Biblia, y lo que no entiendas hablalo con alguien de confianza de tu iglesia. ");const a=el("a",null,"Ver Biblia →");a.href=bibliaDe();a.target="_blank";a.rel="noopener";p.append(a);return p;}
 
 const nv=r=>typeof r.nivel==="number"?r.nivel:3;
 function sorted(list){
@@ -947,6 +948,22 @@ function viewTema(id){
 }
 
 const QV=[["q/que-es.mp4","Qué es MERO","https://youtu.be/tRkLqV_6o-0"],["q/nombre.mp4","De dónde viene el nombre"],["q/reglas.mp4","Las reglas del fútbol"],["q/afa.mp4","La fe como fútbol"]];
+/* Texto de "Quiénes somos" */
+const QTXT=[
+ ["","MERO quiere algo, y te lo dice de entrada: que leas la Biblia y encuentres una iglesia. Y si sos de Bahía Blanca, que nos juntemos a charlar en persona. Nada de eso es condición para estar acá."],
+ ["","No tenés que pagar, anotarte ni prometer nada. Mirá, leé, jugá y andate cuando quieras."],
+ ["¿Quién lo hace?","Una persona, miembro de una iglesia protestante, que armó este espacio para charlar mano a mano con gente de Bahía Blanca. No firma porque no quiere mezclarlo con su trabajo ni que MERO sea “lo de alguien”. Si desconfiás, está bien: compará lo que leas con la Biblia y preguntale a otros. Antes de cualquier encuentro vas a saber con quién te juntás."],
+ ["¿De qué iglesia es MERO?","De ninguna. Todas tienen el mismo lugar, y cualquiera puede pedir una corrección."],
+ ["¿Por qué tanto fútbol?","Porque ayuda a explicarlo. El fútbol es seguir a Jesús. Los clubes son las iglesias. Acá hablamos de fútbol; el club lo elegís vos."],
+ ["¿Esto lo hizo una IA?","Casi todo lo que ves está generado con IA, con buena voluntad y auditoría humana. Si te interesa ver cómo se hace, del guion a la producción, mandá un mensaje."],
+ ["¿Está terminado?","No. Es una primera versión, para que gente de distintas iglesias la discuta y la mejore. Si algo está mal, te lastimó o no se entiende: acaelqueseenojapierde@gmail.com."],
+ ["","MERO cuenta, no intercambia. Lo que hagas con eso es tuyo."]
+];
+function quienesTexto(){
+  const b=el("div","cierre qtxt");
+  QTXT.forEach(([h,p],i)=>{if(h)b.append(el("h3",null,h));b.append(el("p",!h&&i!==1?"qlead":null,p));});
+  return b;
+}
 /* Quiénes somos: un solo reproductor; al terminar un video arranca el siguiente */
 function quienesPlayer(){
   const ol=el("ol","cards");
@@ -969,7 +986,7 @@ function viewQuienes(){
   const extra=deTema(TEMA_PORTADA).filter(r=>!QUIENES.includes(r.id));
   const vs=qs.concat(sorted(extra).filter(r=>safeUrl(r.video)));
   const ls=extra.filter(r=>!safeUrl(r.video)&&(!pub||r.url));
-  d.append(el("h3","subhead","Videos"),quienesPlayer());
+  d.append(quienesTexto(),el("h3","subhead","Videos"),quienesPlayer());
   const vx=sorted(extra).filter(r=>safeUrl(r.video));
   if(vx.length)d.append(videoList(vx));
   if(ls.length)d.append(el("h3","subhead",pub?"Para leer":"Piezas"),cardList(ls));
@@ -994,7 +1011,7 @@ function viewInicio(){
   cta.append(b1);
   const eb=el("a","eyebrow","Qué es MERO →");eb.href="#quienes";
   const h2=el("h2");const hl=el("a",null,"Hablemos de Jesús. Como adultos.");hl.href="#quienes";h2.append(hl);
-  txt.append(eb,h2,el("p",null,"Sin sermón. Sin tener que creer nada para entrar."),cta);
+  txt.append(eb,h2,el("p",null,"MERO quiere algo, y te lo dice de entrada: que leas la Biblia y encuentres una iglesia. Y si sos de Bahía Blanca, que nos juntemos a charlar en persona. Nada de eso es condición para estar acá."),cta);
   hero.append(mos,txt);
   d.append(hero);
   d.append(el("h3","subhead","MERO va directo a dos cosas"));
@@ -1003,7 +1020,7 @@ function viewInicio(){
   d.append(pts);
   d.append(el("p","origen","Seas del equipo que seas, eso es el fútbol."));
   const strip=el("div","strip");
-  for(const [t,c] of [["Preguntá lo que quieras","c1"],["Cada uno con su camiseta","c2"],["No te pedimos nada","c3"]])strip.append(el("span","chip "+c,t));
+  for(const [t,c] of [["Preguntá lo que quieras","c1"],["Cada uno con su camiseta","c2"],["No hay que pagar, anotarse ni prometer nada","c3"]])strip.append(el("span","chip "+c,t));
   d.append(strip);
   const mail=el("div","cierre");
   const ma=el("a","btn","Escribinos");ma.href="mailto:acaelqueseenojapierde@gmail.com";ma.target="_blank";ma.rel="noopener";ma.style.alignSelf="flex-start";
@@ -1018,7 +1035,7 @@ function viewInicio(){
   sec("#juegos","Juegos","¿Sabés de Biblia? Probalo jugando.","s3","A·Z");
   d.append(secs);
   const club=el("div","cierre");
-  club.append(el("h3",null,"Que te guste el fútbol y no ser de ningún club tiene sabor a poco."),el("p",null,"No te pedimos nada. Pero tenemos una postura sobre qué te conviene, y viene del amor: a nosotros nos ayudó, seamos del club que seamos."),el("p",null,"Para entrar acá no hace falta estar bautizado ni ser de ningún club. Pero te vamos a empujar a que elijas uno: nosotros te contamos cómo debería ser una iglesia, y el que va sos vos. Tu penal lo pateás vos."),el("p",null,"De cuál hacerte lo elegís vos. Va a estar lleno de gente con problemas: es así en todos. Y si tu club hace las cosas mal, se pide el pase. El fútbol no se deja."));
+  club.append(el("h3",null,"Que te guste el fútbol y no ser de ningún club tiene sabor a poco."),el("p",null,"MERO tiene una postura sobre qué te conviene, y viene del amor: a quien lo hace, le hizo bien."),el("p",null,"Para entrar acá no hace falta estar bautizado ni ser de ningún club. Nos gustaría que leas la Biblia y encuentres una iglesia. Si no pasa, MERO sigue abierto igual. Acá te contamos cómo debería ser una iglesia; el que va sos vos. Tu penal lo pateás vos."),el("p",null,"De cuál hacerte lo elegís vos. Va a estar lleno de gente con problemas: es así en todos. Y si tu club hace las cosas mal, podés cambiar de iglesia. El fútbol no se deja."));
   const rg=el("a","btn","Conocé las reglas");rg.href="#leer-reglas";rg.style.alignSelf="flex-start";rg.style.marginTop="6px";club.append(rg);
   d.append(club);
   const ci=el("div","cierre");
