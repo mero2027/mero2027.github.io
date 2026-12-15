@@ -1087,7 +1087,7 @@ function render0(){
   else view.append(viewBiblia());
 }
 
-const TEXTOS_ON=[];
+const TEXTOS_ON=["reglas"];
 function conectado(h){
   if(h.startsWith("#leer-"))return TEXTOS_ON.includes(h.slice(6));
   if(h.startsWith("#")||h.startsWith("juegos/")||h.startsWith("mailto:")||h===BIBLIA_URL||h.startsWith(BIBLIA_BASE))return true;
