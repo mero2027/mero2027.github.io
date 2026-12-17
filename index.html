@@ -244,6 +244,7 @@ footer .lema{font:400 13px/18px var(--font-display);color:var(--ink);letter-spac
 .apagado{opacity:.45;filter:grayscale(1);cursor:default;pointer-events:none}
 .yt{display:block;width:100%;aspect-ratio:16/9;border:0;background:#121418}
 .qtxt{overflow-wrap:anywhere}.qtxt p{max-width:68ch;margin:0}.qtxt h3{margin:10px 0 0}.qtxt .qlead{font-weight:700;color:var(--ink);font-size:1.12em}
+.proximos .card span.title{color:var(--muted)}
 </style>
 </head><body>
 <div class="wrap">
@@ -352,6 +353,7 @@ P("rap-antioquia",{orden:4,tipo:"Guion de video",titulo:"Rap de Antioquía",mini
 P("rap-discipulos",{orden:5,tipo:"Guion de video",titulo:"Jesús: ¿de qué venían discutiendo?",mini:"img/v-rap-discipulos.jpg",libros:["mc"],temas:["ensenar-rapeando"],video:"https://youtu.be/aOsnGX_4FTE",videoDur:"2:06",actualizado:"2026-12-17"}),
 P("rap-templo",{orden:6,tipo:"Guion de video",titulo:"Jesús: con mi casa no",mini:"img/v-rap-templo.jpg",libros:["jn","mt"],temas:["ensenar-rapeando"],video:"https://youtu.be/SYnb_puOZe4",videoDur:"1:58",actualizado:"2026-12-17"}),
 P("rap-fariseos",{orden:7,tipo:"Guion de video",titulo:"Jesús: ¡ay de ustedes!",mini:"img/v-rap-fariseos.jpg",libros:["mt"],temas:["ensenar-rapeando"],video:"https://youtu.be/hWGgME-FYis",videoDur:"2:04",actualizado:"2026-12-17"}),
+P("rap-hermano-mayor",{orden:8,tipo:"Guion de video",titulo:"El hermano mayor: ¿y a mí cuándo me hiciste un asado?",mini:"img/v-rap-hermano-mayor.jpg",libros:["lc"],temas:["ensenar-rapeando"],video:"https://youtu.be/4r5522JtjXM",videoDur:"2:05",actualizado:"2026-12-17"}),
 P("lastimo-jesus",{tipo:"Guion de video",titulo:"Lo que te lastimó no era Jesús",mini:"img/v-lastimo-jesus.jpg",libros:["jn"],temas:["heridas"],video:A+"VYf2vJR4TPRUoP6TYFxj8p",videoDur:"4 min · y por partes",actualizado:"2026-12-02"}),
 P("jonas-aviso",{tipo:"Guion de video",titulo:"Jonás: la profecía que no se cumplió y salió perfecta",mini:"img/v-jonas-aviso.jpg",libros:["jon"],video:"https://youtu.be/Ov-eHa5X4tQ",videoDur:"0:43",actualizado:"2026-12-17"}),
 P("historicos-lectura",{tipo:"Texto breve",titulo:"Los libros históricos: el cuaderno del campo",tapa:"img/t-los-libros-historicos.jpg",nivel:1,leer:"Leer la lectura",libros:["jos","jue","rt","1s","2s","1r","2r","1cr","2cr","esd","ne","est"],url:"https://mero2027.github.io/los-libros-historicos.pdf",video:"https://youtu.be/Slv1U9z5mH0",videoDur:"4:16",actualizado:"2026-12-15"}),
@@ -392,7 +394,28 @@ P("ref-church-story",{tipo:"Referencia externa",titulo:"Church Story",autor:"Lo 
 {id:"mero",nombre:"MERO",descripcion:"",estado:"Activo",orden:4},
 {id:"atalaya",nombre:"El rol del atalaya",descripcion:"",estado:"Activo",orden:13},
 {id:"dos-puertas",nombre:"La mesa de las dos puertas",descripcion:"",estado:"Activo",orden:14},
-{id:"ensenar-rapeando",nombre:"Enseñar Rapeando",descripcion:"",estado:"Activo",orden:15},
+/* proximos: al publicar un rap, sacarlo de esta lista y sumar su P("rap-...") arriba */
+{id:"ensenar-rapeando",slug:"rap-biblico",nombre:"Rap bíblico",descripcion:"",estado:"Activo",orden:15,proximos:[
+  {t:"El fariseo y el cobrador de impuestos",p:"Lucas 18:9-14"},
+  {t:"Pedro",p:"Lucas 22:31-34 y 54-62; Juan 21:15-19"},
+  {t:"El diablo en el desierto",p:"Mateo 4:1-11"},
+  {t:"Moisés y el Faraón",p:"Éxodo 5 a 12"},
+  {t:"David y Goliat",p:"1 Samuel 17"},
+  {t:"El ciego que los descolocó",p:"Juan 9"},
+  {t:"Las piedras",p:"Juan 8:1-11"},
+  {t:"La moneda",p:"Mateo 22:15-22"},
+  {t:"Adán, Eva y la culpa ajena",p:"Génesis 3"},
+  {t:"El empleado que no perdonó",p:"Mateo 18:21-35"},
+  {t:"La mujer encorvada",p:"Lucas 13:10-17"},
+  {t:"Simón y el perfume",p:"Lucas 7:36-50"},
+  {t:"Job y sus amigos",p:"Job 16 y 42"},
+  {t:"El rico y Lázaro",p:"Lucas 16:19-31"},
+  {t:"Los de Emaús",p:"Lucas 24:13-35"},
+  {t:"Los obreros de la viña",p:"Mateo 20:1-16"},
+  {t:"José y sus hermanos",p:"Génesis 37 y 42 a 45"},
+  {t:"La tormenta",p:"Marcos 4:35-41"},
+  {t:"Marta",p:"Lucas 10:38-42"}
+]},
 {id:"miscelanea",nombre:"Miscelánea",descripcion:"",estado:"Activo",orden:6}
 ]};
 let rows=SNAP.piezas.slice(), temas=SNAP.temas.slice(), notas=[], devs=[], draft={}, gotPiezas=true, readOnly=false, pub=true, db=null;
@@ -441,7 +464,7 @@ window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0);});
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h.startsWith("libro-")&&LIBRO[h.slice(6)])return {v:"libro",id:h.slice(6)};
-  if(h.startsWith("tema-"))return {v:"tema",id:h.slice(5)};
+  if(h.startsWith("tema-")){const s=h.slice(5),t=temas.find(x=>x.slug===s);return {v:"tema",id:t?t.id:s};}
   if(h==="temario"||h==="iglesia")return {v:"temario"};
   if(h==="devoluciones")return {v:"devoluciones"};
   if(h==="biblia")return {v:"biblia"};
@@ -576,6 +599,11 @@ function videoList(vs,soloVideo){
     li.append(box);ol.append(li);
   });
   return ol;
+}
+function proximosList(ps){
+  const ul=el("ul","cards proximos");
+  for(const x of ps){const li=el("li","card"),box=el("div","main");box.append(el("span","title",x.t||""));if(x.p)box.append(el("div","meta",x.p));li.append(box);ul.append(li);}
+  return ul;
 }
 function bloques(list,vacio){
   const f=document.createDocumentFragment();
@@ -910,7 +938,7 @@ function viewTemario(){
   for(const t of ts){
     const n=deTema(t.id).length;
     if(pub&&(!n||TEMAS_OCULTOS.includes(t.id)))continue;
-    const a=el("a","tema");a.href="#tema-"+t.id;
+    const a=el("a","tema");a.href="#tema-"+(t.slug||t.id);
     a.append(el("span","tn",t.nombre||t.id));
     if(t.descripcion)a.append(el("span","td",t.descripcion));
     const c=el("span","tc",plural(n,"pieza","piezas"));
@@ -950,6 +978,7 @@ function viewTema(id){
   }
   d.append(head);
   d.append(bloques(list,"Todavía no hay material en este tema."));
+  if(arr(t.proximos).length)d.append(el("h3","subhead","Los que vienen"),proximosList(t.proximos));
   if(!pub)d.append(starter(`Quiero armar un material sobre ${t.nombre||id}, con el mismo método que usé con Ester.`));
   if(!pub||notasDe("tema-"+id).length)d.append(notesBlock("tema-"+id,t.nombre||id));
   if(!pub&&!readOnly)d.append(refForm("tema-"+id));
