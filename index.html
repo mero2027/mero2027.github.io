@@ -416,7 +416,9 @@ P("ref-church-story",{tipo:"Referencia externa",titulo:"Church Story",autor:"Lo 
   {t:"La tormenta",p:"Marcos 4:35-41"},
   {t:"Marta",p:"Lucas 10:38-42"},
   {t:"Tomás",p:"Juan 20:24-29"},
-  {t:"Magdalena, versión larga",p:"Mateo 27; Marcos 16; Juan 20"}
+  {t:"Magdalena, versión larga",p:"Mateo 27; Marcos 16; Juan 20"},
+  {t:"El buen samaritano",p:"Lucas 10:25-37"},
+  {t:"Los labradores de la viña",p:"Mateo 21:33-46"}
 ]},
 {id:"miscelanea",nombre:"Miscelánea",descripcion:"",estado:"Activo",orden:6}
 ]};
@@ -980,7 +982,7 @@ function viewTema(id){
   }
   d.append(head);
   d.append(bloques(list,"Todavía no hay material en este tema."));
-  if(arr(t.proximos).length)d.append(el("h3","subhead","Los que vienen"),proximosList(t.proximos));
+  if(arr(t.proximos).length)d.append(el("h3","subhead","Próximamente"),proximosList(t.proximos));
   if(!pub)d.append(starter(`Quiero armar un material sobre ${t.nombre||id}, con el mismo método que usé con Ester.`));
   if(!pub||notasDe("tema-"+id).length)d.append(notesBlock("tema-"+id,t.nombre||id));
   if(!pub&&!readOnly)d.append(refForm("tema-"+id));
