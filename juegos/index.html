@@ -988,11 +988,11 @@ input[type=text]{width:100%;font-family:inherit;font-size:1.05rem;padding:10px 1
 
   <div class="card">
     <div class="tog"><div>El juego lee las pistas<small>Voz del celu. El reloj se frena mientras lee.</small></div><div class="sw on" id="swVoice"></div></div>
-    <div class="tog"><div>Responder hablando<small id="micInfo">Decí la respuesta o "pasapalabra".</small></div><div class="sw on" id="swMic"></div></div>
+    <div class="tog"><div>Responder hablando<small id="micInfo">Decí la respuesta o "paso".</small></div><div class="sw on" id="swMic"></div></div>
   </div>
 
   <button class="big" id="startBtn">¡A jugar!</button>
-  <p class="note">Si el micrófono no anda, usá los botones: ✓ / ✗ / Pasapalabra.<br>Cada partida arma un rosco distinto.</p>
+  <p class="note">Si el micrófono no anda, usá los botones: ✓ / ✗ / Paso.<br>Cada partida arma un rosco distinto.</p>
 </section>
 
 <!-- JUEGO -->
@@ -1009,7 +1009,7 @@ input[type=text]{width:100%;font-family:inherit;font-size:1.05rem;padding:10px 1
   <div class="btns">
     <button class="ok" id="bOk">✓ Correcta</button>
     <button class="bad" id="bBad">✗ Incorrecta</button>
-    <button class="pass" id="bPass">Pasapalabra</button>
+    <button class="pass" id="bPass">Paso</button>
     <button id="bRep">🔁 Repetir</button>
   </div>
   <p class="note"><a href="#" id="quit" style="color:var(--mute)">Terminar partida</a></p>
@@ -1826,8 +1826,8 @@ function act(kind,heard,manual){
     return; }
   if(kind==="ok"){ x.st="ok"; beep(true); JG.log({tag:"Letra "+x.L+(S.mode===2?" · "+p.name:""),q:jgQ,qid:"rosco:"+x.L+":"+x.q[1],a:x.q[1],ok:true}); p.i++; renderRosco(); renderBoard(); setTimeout(ask,350); return; }
   if(kind==="pass"){ p.i++; renderRosco();
-    if(S.mode===2) endTurn(false,"¡Pasapalabra!");
-    else { setStatus("Pasapalabra"); setTimeout(ask,300); }
+    if(S.mode===2) endTurn(false,"¡Paso!");
+    else { setStatus("Paso"); setTimeout(ask,300); }
     return; }
   // error
   x.st="bad"; beep(false); JG.log({tag:"Letra "+x.L+(S.mode===2?" · "+p.name:""),q:jgQ,qid:"rosco:"+x.L+":"+x.q[1],a:x.q[1],you:heard||"",youLbl:"Se escuchó",ok:false}); renderRosco(); renderBoard();
@@ -8331,7 +8331,9 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .emoji-panel{background:var(--emoji-card);border:3px solid var(--emoji-bd);border-radius:18px;padding:12px 14px;margin:12px 0}
 .emoji-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
 .emoji-fila>span{font-weight:700}
-.emoji-seg-btns{display:flex;gap:6px}
+.emoji-seg-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.emoji-fila{flex-wrap:wrap}
+@media (max-width:430px){.emoji-chip{padding:6px 10px;font-size:16px}}
 .emoji-chip{min-width:48px;min-height:46px;padding:6px 14px;border:3px solid var(--emoji-bd);border-radius:12px;background:#fff;color:var(--emoji-tx);font:inherit;font-weight:800;cursor:pointer}
 .emoji-chip.emoji-on{background:var(--emoji-az);color:#fff}
 .emoji-sw{min-width:78px;min-height:46px;border:3px solid var(--emoji-bd);border-radius:999px;background:#fff;font:inherit;font-weight:800;color:var(--emoji-tx);cursor:pointer}
@@ -10386,7 +10388,7 @@ function rosco(c){
       <div class="letters">${qs.map((q,k)=>`<i class="${q.s==='p'?'':q.s}${k===j?' cur':''}">${q.l}</i>`).join('')}</div>
       <p class="rule">${rule}</p><p class="q">${esc(x.q[2])}</p>
       <div class="opts">${x.ops.map((o,k)=>`<button type="button" class="opt" data-a="o" data-k="${k}">${esc(o)}</button>`).join('')}</div>
-      <button type="button" class="btn ghost" data-a="pass">Pasapalabra</button>`;
+      <button type="button" class="btn ghost" data-a="pass">Paso</button>`;
     tick(); say(rule+'. '+x.q[2]);
   }
   H.o=b=>{ if(wait||over)return; const x=qs[i],k=+b.dataset.k,ok=x.ops[k]===x.q[1]; x.s=ok?'ok':'bad'; wait=true;
@@ -11694,7 +11696,7 @@ return {masmenos:masmenos, falta:falta, parejas:parejas, basta:basta, _check:che
   }
   function finOff(){ $('fin').classList.remove('on'); }
   /* ---- "?" : cómo se juega, a pedido ---- */
-  var HELP = {"contrarreloj": ["Tenés 60 segundos: tocá la respuesta y sale la siguiente.", "Arranca fácil. Con tres seguidas sube el nivel; con dos errores baja.", "Cada acierto vale 1, 2 o 3 puntos según el nivel."], "duelo": ["Son 10 preguntas. Al terminar te llevás un código para pasarle a alguien.", "Con ese código le salen tus mismas preguntas y ve cuánto tiene que superar.", "Tenés dos comodines: Mitad saca opciones y Pista te orienta. Cada racha de 3 te da otro."], "revancha": ["Vuelven las preguntas que erraste en los juegos de preguntas, el Reto, el Contrarreloj y el Duelo.", "La que acertás sale de la lista; la que no, queda para la próxima.", "Tenés comodines: Mitad y Pista."], "reto": ["Son 6 preguntas cortas de distintos juegos. Tocá la respuesta.", "Son las mismas para todos y cambian cada día.", "Se juega una sola vez por día: mañana hay otro.", "Si jugás días seguidos, se arma tu racha."], "rosco": ["25 letras, una pista por letra. Respondé hablando o con los botones ✓ / ✗.", "«Pasapalabra» deja la letra para la próxima vuelta.", "El reloj es por jugador y se frena mientras el juego lee la pista.", "De a dos, cada uno tiene su propio rosco: si errás o pasás, sigue el otro."], "quien-soy": ["El juego lee 5 pistas de un personaje, de la más difícil a la más fácil.", "Respondé hablando o escribiendo. Con la pista 1 sumás 5 puntos; con la 5, solo 1.", "Si fallás, perdés el turno en esa ronda y sigue el próximo. Son 10 rondas."], "el-impostor": ["Todos reciben el mismo personaje secreto, menos uno: el impostor.", "Cada uno dice una palabra sobre el personaje, dos vueltas. Después votan en secreto.", "Si descubren al impostor, tiene una oportunidad de adivinar el personaje.", "Impostor salvado: 2 puntos. Si lo descubren: 1 punto para cada jugador que votó por él."], "antes-o-despues": ["Aparecen dos escenas de la Biblia: tocá la que pasa primero.", "Tenés 3 vidas; cada error te saca una.", "Cuantos más pares seguidos acertás, más larga tu racha."], "quien-lo-dijo": ["El juego lee una frase de la Biblia y elegís quién la dijo entre 3 opciones.", "Son 10 rondas.", "De a dos: si uno falla, el otro puede robar la ronda con una opción menos."], "escalera": ["Son 10 escalones: los primeros fáciles, después medios y al final difíciles.", "Los escalones 3 y 6 (★) son seguros: si fallás, caés ahí y no al piso.", "Tenés 3 comodines, uno de cada: 50/50, Cambiar pregunta y Pista (de a dos, Ayuda del otro jugador).", "Con 2 jugadores, cada uno sube su escalera por turnos y gana quien llegue más alto."], "pista-a-pista": ["5 pistas de un misterio bíblico (personaje, lugar, objeto, libro o episodio), de la más difícil a la más fácil.", "Cuanto antes acertás, más puntos: 5 con la primera pista, 1 con la última.", "Podés pedir «Ver opciones», pero así sumás 2 puntos como máximo."], "letras-ocultas": ["Tocá letras del teclado. Si está, se revela y sumás 1 punto por cada aparición.", "Si no está, se apaga una luz. Con todas apagadas, se pierde la frase.", "¿Ya sabés cuál es? Tocá Resolver y decila en voz alta: sumás puntos extra.", "De a dos se turnan: letra equivocada, pasa el turno."], "emoji-relato": ["Un relato bíblico contado con emojis: adiviná cuál es antes de que se acabe el tiempo.", "Podés responder hablando, tocar «Ver opciones» o «Pasar»."], "el-intruso": ["Cuatro opciones: tres tienen algo en común y una se coló. Tocá la que sobra.", "Son 10 rondas.", "De a dos: si uno falla, el otro puede robar la ronda."], "mas-o-menos": ["Un número de la Biblia a la vista y otro tapado: ¿es más o menos?"], "parejas": ["Cartas tapadas: das vuelta dos por vez y buscás las que van juntas."], "sin-decir": ["Hacé adivinar la palabra a tu equipo sin decir las prohibidas."], "palabra-que-falta": ["Frases de la Biblia con un hueco: elegí la palabra que falta."], "basta": ["Sale una letra: personaje, lugar, libro, animal y objeto de la Biblia, contra reloj."], "decatlon": ["Elegís cuántos jugadores y cuántas pruebas. Los juegos se sortean y son los mismos para todos.", "Cada jugador elige su dificultad y juegan por turnos en el mismo celular.", "Cada prueba da de 0 a 100 puntos. Gana quien suma más."]};
+  var HELP = {"contrarreloj": ["Tenés 60 segundos: tocá la respuesta y sale la siguiente.", "Arranca fácil. Con tres seguidas sube el nivel; con dos errores baja.", "Cada acierto vale 1, 2 o 3 puntos según el nivel."], "duelo": ["Son 10 preguntas. Al terminar te llevás un código para pasarle a alguien.", "Con ese código le salen tus mismas preguntas y ve cuánto tiene que superar.", "Tenés dos comodines: Mitad saca opciones y Pista te orienta. Cada racha de 3 te da otro."], "revancha": ["Vuelven las preguntas que erraste en los juegos de preguntas, el Reto, el Contrarreloj y el Duelo.", "La que acertás sale de la lista; la que no, queda para la próxima.", "Tenés comodines: Mitad y Pista."], "reto": ["Son 6 preguntas cortas de distintos juegos. Tocá la respuesta.", "Son las mismas para todos y cambian cada día.", "Se juega una sola vez por día: mañana hay otro.", "Si jugás días seguidos, se arma tu racha."], "rosco": ["25 letras, una pista por letra. Respondé hablando o con los botones ✓ / ✗.", "«Paso» deja la letra para la próxima vuelta.", "El reloj es por jugador y se frena mientras el juego lee la pista.", "De a dos, cada uno tiene su propio rosco: si errás o pasás, sigue el otro."], "quien-soy": ["El juego lee 5 pistas de un personaje, de la más difícil a la más fácil.", "Respondé hablando o escribiendo. Con la pista 1 sumás 5 puntos; con la 5, solo 1.", "Si fallás, perdés el turno en esa ronda y sigue el próximo. Son 10 rondas."], "el-impostor": ["Todos reciben el mismo personaje secreto, menos uno: el impostor.", "Cada uno dice una palabra sobre el personaje, dos vueltas. Después votan en secreto.", "Si descubren al impostor, tiene una oportunidad de adivinar el personaje.", "Impostor salvado: 2 puntos. Si lo descubren: 1 punto para cada jugador que votó por él."], "antes-o-despues": ["Aparecen dos escenas de la Biblia: tocá la que pasa primero.", "Tenés 3 vidas; cada error te saca una.", "Cuantos más pares seguidos acertás, más larga tu racha."], "quien-lo-dijo": ["El juego lee una frase de la Biblia y elegís quién la dijo entre 3 opciones.", "Son 10 rondas.", "De a dos: si uno falla, el otro puede robar la ronda con una opción menos."], "escalera": ["Son 10 escalones: los primeros fáciles, después medios y al final difíciles.", "Los escalones 3 y 6 (★) son seguros: si fallás, caés ahí y no al piso.", "Tenés 3 comodines, uno de cada: 50/50, Cambiar pregunta y Pista (de a dos, Ayuda del otro jugador).", "Con 2 jugadores, cada uno sube su escalera por turnos y gana quien llegue más alto."], "pista-a-pista": ["5 pistas de un misterio bíblico (personaje, lugar, objeto, libro o episodio), de la más difícil a la más fácil.", "Cuanto antes acertás, más puntos: 5 con la primera pista, 1 con la última.", "Podés pedir «Ver opciones», pero así sumás 2 puntos como máximo."], "letras-ocultas": ["Tocá letras del teclado. Si está, se revela y sumás 1 punto por cada aparición.", "Si no está, se apaga una luz. Con todas apagadas, se pierde la frase.", "¿Ya sabés cuál es? Tocá Resolver y decila en voz alta: sumás puntos extra.", "De a dos se turnan: letra equivocada, pasa el turno."], "emoji-relato": ["Un relato bíblico contado con emojis: adiviná cuál es antes de que se acabe el tiempo.", "Podés responder hablando, tocar «Ver opciones» o «Pasar»."], "el-intruso": ["Cuatro opciones: tres tienen algo en común y una se coló. Tocá la que sobra.", "Son 10 rondas.", "De a dos: si uno falla, el otro puede robar la ronda."], "mas-o-menos": ["Un número de la Biblia a la vista y otro tapado: ¿es más o menos?"], "parejas": ["Cartas tapadas: das vuelta dos por vez y buscás las que van juntas."], "sin-decir": ["Hacé adivinar la palabra a tu equipo sin decir las prohibidas."], "palabra-que-falta": ["Frases de la Biblia con un hueco: elegí la palabra que falta."], "basta": ["Sale una letra: personaje, lugar, libro, animal y objeto de la Biblia, contra reloj."], "decatlon": ["Elegís cuántos jugadores y cuántas pruebas. Los juegos se sortean y son los mismos para todos.", "Cada jugador elige su dificultad y juegan por turnos en el mismo celular.", "Cada prueba da de 0 a 100 puntos. Gana quien suma más."]};
   function openHelp(){
     var L = HELP[cur]; if(!L) return;
     post('pause');
