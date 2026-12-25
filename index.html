@@ -592,7 +592,7 @@ function sorted(list){
 }
 function cardList(list){const ul=el("ul","cards");for(const r of sorted(list))ul.append(card(r));return ul;}
 
-const IMGS=["img/biblia.jpg", "img/juegos.jpg", "img/temario.jpg", "img/t-la-cuadra.jpg", "img/t-tres-segundos.jpg", "img/t-orar-en-voz-alta.jpg"];function imgPath(p){return typeof p==="string"&&/^img\/[\w-]+\.jpg$/.test(p)&&IMGS.includes(p)?p:null;}
+const IMGS=["img/biblia.jpg", "img/juegos.jpg", "img/temario.jpg", "img/t-la-cuadra.jpg", "img/t-tres-segundos.jpg", "img/t-orar-en-voz-alta.jpg", "img/t-apocalipsis-siete-iglesias.jpg", "img/t-cantar-un-poema-de-amor.jpg", "img/t-el-vapor-del-mate.jpg", "img/t-ester-donde-dios-no-aparece.jpg", "img/t-filacterias-instrumento-o-amuleto.jpg", "img/t-job-el-hombre-que-le-hizo-juicio-a-dios.jpg", "img/t-la-biblia-te-deja-quejarte.jpg", "img/t-la-cancion-que-no-nombra-a-dios.jpg", "img/t-la-mesa-mas-larga-del-mundo.jpg", "img/t-los-sospechosos-de-siempre.jpg", "img/t-nunca-nos-la-contaron-entera.jpg", "img/t-pablo-y-la-iglesia-primitiva.jpg"];function imgPath(p){return typeof p==="string"&&/^img\/[\w-]+\.jpg$/.test(p)&&IMGS.includes(p)?p:null;}
 function mini(p,label){const a=el("a","btn ghost");const s=imgPath(p);if(s){a.className="mini";const i=el("img");i.src=s;i.alt="";i.loading="lazy";i.onerror=()=>i.remove();a.append(i);}a.append(el("span",null,label));return a;}
 function videoList(vs,soloVideo){
   const ol=el("ol","cards");
